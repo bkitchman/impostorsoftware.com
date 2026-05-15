@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impostor Software · SocialSound — A music app with two sides</title>
-    <meta name="description" content="SocialSound is the iOS / iPadOS / tvOS / macOS music companion that splits in two: Pulse for artist news, releases, and concerts; Play for seven multiplayer music games with friends. Built by Impostor Software LLC.">
+    <title>Impostor Software · EQfluency — A music app with two sides</title>
+    <meta name="description" content="EQfluency is the iOS / iPadOS / tvOS / macOS music companion that splits in two: Pulse for artist news, releases, and concerts; Play for seven multiplayer music games with friends. Built by Impostor Software LLC.">
     <link rel="icon" type="image/png" href="/favicon.png">
-    <meta property="og:title" content="SocialSound — A music app with two sides">
+    <meta property="og:title" content="EQfluency — A music app with two sides">
     <meta property="og:description" content="Pulse: news, releases, concerts for the artists in your library. Play: seven music games with friends. Stream from your phone, host on Apple TV / iPad / Mac.">
     <meta property="og:image" content="/socialsound-icon.png">
     <meta property="og:type" content="website">
@@ -65,11 +65,39 @@
         }
 
         .hero-icon {
+            /* `display: block` keeps the icon on its own line.
+               Without it, the `<img>` (default `display: inline`)
+               flows next to the preceding `.hero-eyebrow`
+               (`display: inline-block`) and both center as a
+               single line — making the icon look shifted to the
+               right of the page with the small eyebrow text
+               drifting below the icon's baseline. */
+            display: block;
+            margin: 0 auto 1.25rem;
             width: 96px;
             height: 96px;
             border-radius: 22px;
-            margin-bottom: 1.5rem;
             box-shadow: 0 16px 40px -10px rgba(128, 80, 224, 0.45);
+        }
+
+        /* Product wordmark — anchors the brand under the icon so
+           visitors landing cold know what they're looking at
+           before they hit the tagline. */
+        .hero-wordmark {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1;
+            margin-bottom: 1.75rem;
+            background: linear-gradient(
+                90deg,
+                var(--pulse-accent) 0%,
+                #b787f5 50%,
+                var(--play-accent) 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-title {
@@ -480,6 +508,7 @@
 
         /* ── Responsive ────────────────────────────────────── */
         @media (max-width: 760px) {
+            .hero-wordmark { font-size: 2rem; }
             .hero-title { font-size: 2.4rem; }
             .hero-sub { font-size: 1.05rem; }
             .split { grid-template-columns: 1fr; }
@@ -499,7 +528,8 @@
     <!-- ── HERO ───────────────────────────────────────────── -->
     <section class="hero">
         <p class="hero-eyebrow">By Impostor Software LLC</p>
-        <img src="/socialsound-icon.png" alt="SocialSound app icon" class="hero-icon">
+        <img src="/socialsound-icon.png" alt="EQfluency app icon" class="hero-icon">
+        <p class="hero-wordmark">EQfluency</p>
         <h1 class="hero-title">
             A music app with
             <span class="accent-pulse">two&nbsp;sides</span>.
@@ -507,7 +537,7 @@
             one for <span class="accent-play">play</span>.
         </h1>
         <p class="hero-sub">
-            SocialSound is the iOS / iPadOS / tvOS / macOS companion to your music library.
+            EQfluency is the iOS / iPadOS / tvOS / macOS companion to your music library.
             News, concerts, and setlists for the artists you follow — plus seven
             multiplayer games for the next time you're with friends.
         </p>
@@ -648,7 +678,7 @@
         <div class="screenshots-row">
             <div>
                 <div class="phone-frame">
-                    <img src="/screenshots/Feed.jpg" alt="SocialSound news feed showing artist updates" loading="lazy">
+                    <img src="/screenshots/Feed.jpg" alt="EQfluency news feed showing artist updates" loading="lazy">
                 </div>
                 <p class="phone-caption">Pulse — News Feed</p>
             </div>
@@ -678,7 +708,7 @@
         <div class="pricing-grid pricing-grid-three">
             <div class="pricing-card">
                 <p class="pricing-tier">Free</p>
-                <h4>SocialSound</h4>
+                <h4>EQfluency</h4>
                 <p class="pricing-price"><strong>$0</strong> with optional ads</p>
                 <ul>
                     <li>All 7 games — local multiplayer (peer-to-peer)</li>
@@ -691,7 +721,7 @@
 
             <div class="pricing-card">
                 <p class="pricing-tier">Plus</p>
-                <h4>SocialSound Plus</h4>
+                <h4>EQfluency Plus</h4>
                 <p class="pricing-price"><strong>$2.99</strong>/month or $19.99/year</p>
                 <ul>
                     <li>No ads anywhere</li>
@@ -705,7 +735,7 @@
 
             <div class="pricing-card featured">
                 <p class="pricing-tier">Pro · with remote play</p>
-                <h4>SocialSound Pro</h4>
+                <h4>EQfluency Pro</h4>
                 <p class="pricing-price"><strong>$5.99</strong>/month or $44.99/year</p>
                 <ul>
                     <li><strong>Remote multiplayer.</strong> Play any game with friends across the country</li>
