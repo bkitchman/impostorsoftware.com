@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support — EQfluency · Impostor Software LLC</title>
+    <meta name="description" content="Get help with EQfluency, Impostor Software's music fluency app for iOS, iPadOS, tvOS, and macOS.">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --bg-dark: #1A0A26;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        p, li { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.5rem; }
+        a { color: var(--brand-primary); }
+        .updated { font-size: 0.85rem; opacity: 0.5; margin-bottom: 2rem; }
+        .back { display: inline-block; margin-bottom: 2rem; color: var(--brand-primary); text-decoration: none; font-size: 0.9rem; }
+        .contact-card {
+            background: rgba(115, 51, 230, 0.12);
+            border: 1px solid rgba(115, 51, 230, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .contact-card a { font-weight: 600; font-size: 1.05rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">&larr; Back to Impostor Software</a>
+        <h1>EQfluency Support</h1>
+        <p class="updated">Last updated: May 15, 2026</p>
+
+        <p>Need help with EQfluency? Found a bug? Have a feature idea? We want to hear from you.</p>
+
+        <div class="contact-card">
+            <p><strong style="color: var(--text-primary);">Email us:</strong></p>
+            <p><a href="mailto:contact@impostorsoftware.com?subject=EQfluency%20Support">contact@impostorsoftware.com</a></p>
+            <p style="font-size: 0.85rem; opacity: 0.7;">Most replies within 1 business day. Include your iOS / iPadOS / tvOS / macOS version and a description of the issue. Screenshots help.</p>
+        </div>
+
+        <h2>Common Questions</h2>
+
+        <p><strong style="color: var(--text-primary);">Where's my data after the SocialSound → EQfluency rename?</strong><br>
+        EQfluency is a fresh app under Impostor Software LLC, so the App Group container starts empty. Re-pin your artists and re-pick your side and you're back. Your Apple Music library is unaffected (it's never stored on our servers).</p>
+
+        <p><strong style="color: var(--text-primary);">My Spotify or YouTube Music sign-in isn't working.</strong><br>
+        OAuth requires a network connection on the first sign-in. If it 404s, the linked music service may need its iOS bundle ID updated on our side — email us so we can flag it.</p>
+
+        <p><strong style="color: var(--text-primary);">I'm not getting concert push notifications.</strong><br>
+        Check Settings → EQfluency → Notifications is on, and Settings → Concerts inside the app has at least one subscribed artist. Concert pushes fire from a server-side scheduler — there's a 2-3 minute delay between an event posting and your push.</p>
+
+        <p><strong style="color: var(--text-primary);">How do I cancel my Premium subscription?</strong><br>
+        Subscriptions are managed by Apple. Open iOS Settings → Apple ID → Subscriptions → EQfluency → Cancel. Your Premium features stay active until the end of the current billing period.</p>
+
+        <p><strong style="color: var(--text-primary);">Is the app safe for kids?</strong><br>
+        EQfluency is rated 17+ because it plays music from your library, which can include explicit content from third-party music services. The app itself contains no user-generated content moderation, no in-app messaging, no adult content, and no purchases beyond the Premium tiers.</p>
+
+        <h2>Known Issues</h2>
+        <p>Tracked publicly at <a href="https://github.com/Impostor-Software-LLC/SocialSound/issues">github.com/Impostor-Software-LLC/SocialSound/issues</a>. Reported issues are usually fixed within 1-2 TestFlight builds.</p>
+
+        <h2>Privacy &amp; Terms</h2>
+        <p>See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Use</a> for full data and usage policies.</p>
+    </div>
+</body>
+</html>
