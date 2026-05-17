@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Join the TestFlight</title>
+    <meta name="description" content="Join the EQfluency public beta on TestFlight. Per-service testing checklists for Apple Music, Spotify, and YouTube Music testers.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta property="og:title" content="EQfluency Beta — Join the TestFlight">
+    <meta property="og:description" content="Try the next EQfluency build before it ships. Apple Music, Spotify, and YouTube Music checklists for the kind of testing we need from you.">
+    <meta property="og:image" content="/socialsound-icon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #8050E0;
+            --play-accent: #E07B2B;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .lede {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+        .build {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .join {
+            display: block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            text-align: center;
+            padding: 1.1rem 1.5rem;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            transition: transform 0.15s ease;
+        }
+        .join:hover { transform: translateY(-1px); }
+        .join-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+        .tiles {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 560px) {
+            .tiles { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        .tile {
+            background: var(--bg-mid);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .tile:hover {
+            border-color: rgba(115, 51, 230, 0.6);
+            transform: translateY(-1px);
+        }
+        .tile-name {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .tile-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .scope {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .scope p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .scope p:last-child { margin-bottom: 0; }
+        ul { padding-left: 1.25rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">&larr; Back to Impostor Software</a>
+
+        <h1>EQfluency Beta</h1>
+        <p class="build">Current build: 1.7.0 (224) · Last App Store submission target: the next one</p>
+
+        <p class="lede">
+            EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
+        </p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">
+            Join the TestFlight →
+        </a>
+        <p class="join-hint">
+            Install the TestFlight app first, then tap the button above.
+        </p>
+
+        <h2>Pick your music service to see what to test</h2>
+        <div class="tiles">
+            <a class="tile" href="/beta/apple-music">
+                <div class="tile-name">Apple Music</div>
+                <div class="tile-sub">Full feature set — every flow.</div>
+            </a>
+            <a class="tile" href="/beta/spotify">
+                <div class="tile-name">Spotify</div>
+                <div class="tile-sub">Native playback + library reads.</div>
+            </a>
+            <a class="tile" href="/beta/youtube-music">
+                <div class="tile-name">YouTube Music</div>
+                <div class="tile-sub">Discovery + video playback.</div>
+            </a>
+        </div>
+
+        <h2>What changed in this build (224)</h2>
+        <div class="scope">
+            <p><strong style="color: var(--text-primary)">Setlists: Play Now + Add to Queue, on top of the existing Create Playlist option.</strong></p>
+            <p>Expand a setlist on any artist's Setlists tab — for each music service you have connected (Apple Music / Spotify / YouTube Music) you'll now see a row of three actions instead of one big button: <em>Play Now</em>, <em>Queue</em>, and <em>Playlist</em>. Play Now drops the matched tracks straight into your Now Playing queue and starts the first one. Queue appends without interrupting what's playing. Playlist is the existing "create a saved playlist" flow.</p>
+            <p>After a playlist is created, the success modal now also offers <em>Play Now</em> and <em>Add to Queue</em> for the freshly-built list — alongside the existing Share with friends + Open in &lt;Service&gt; buttons.</p>
+        </div>
+
+        <h2>How to send feedback</h2>
+        <ul>
+            <li>Easiest — in TestFlight, take a screenshot and tap "Send Beta Feedback".</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20beta%20feedback">support@impostorsoftware.com</a> directly.</li>
+            <li>Include your device + iOS version. A 5-second video clip helps a lot if you can.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency is a product of <a href="https://impostorsoftware.com">Impostor Software LLC</a>. By joining the beta you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+        </footer>
+    </div>
+</body>
+</html>

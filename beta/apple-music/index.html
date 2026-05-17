@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Apple Music testers</title>
+    <meta name="description" content="What to test in EQfluency build 224 if Apple Music is your primary music service.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #8050E0;
+            --play-accent: #E07B2B;
+            --service-accent: #FA243C;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(250, 36, 60, 0.15);
+            color: var(--service-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.6rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        .join {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .build-card {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .build-card p:last-child { margin-bottom: 0; }
+        .limit {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--text-muted);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
+
+        <h1>Apple Music testers</h1>
+        <span class="badge">First-class support</span>
+
+        <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 224 (new setlist actions)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open any artist → Setlists → expand a setlist.</strong></p>
+            <ul>
+                <li>Three action buttons appear per service section: <em>Play Now</em>, <em>Queue</em>, and <em>Playlist</em> (was just one "Create Playlist" button before).</li>
+                <li><em>Play Now</em> → matched tracks land in Now Playing and the first one starts. Verify the queue matches the setlist order.</li>
+                <li><em>Queue</em> → tracks append to your existing queue without interrupting what's currently playing. Verify by playing something else first, then tapping Queue.</li>
+                <li><em>Playlist</em> (the existing path) → saves to your Apple Music Library. New: the success modal also offers Play Now + Add to Queue for the just-created list, alongside the existing Share + Open in Apple Music buttons.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 223 (tab bar redesign)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Scroll Feed, Artists, Releases, Shows, or any artist drill-down.</strong></p>
+            <ul>
+                <li>At scroll-top: full 6-item menu visible. If music is playing, the full Now Playing pill (artwork, title, skip-back, play/pause, skip-forward, share, AppleTV picker) floats above it.</li>
+                <li>Scroll down → menu collapses to two pills with the mini player sliding inline between them. Mini player stays visible while you read.</li>
+                <li>Scroll back to top → full menu and full Now Playing pill come back.</li>
+                <li>Tap the leading pill while collapsed → menu expands in place without scrolling.</li>
+                <li>Long-press the player (mini OR full) → "Clear Queue" appears. Tap it → the player disappears and queued songs are gone.</li>
+            </ul>
+        </div>
+
+        <h2>Connect Apple Music</h2>
+        <ul>
+            <li>Pulse → More → Settings → Music Services → Connect Apple Music. Grant the permission prompt.</li>
+            <li>The picker opens immediately while your library loads (no silent spinner — verify).</li>
+            <li>After connecting, check that all your artists show up in the Artists tab.</li>
+        </ul>
+
+        <h2>Playback flows to verify</h2>
+        <ul>
+            <li>Tap any artist → Top Songs → tap a song → it plays in-app via Apple Music.</li>
+            <li>Tap an album → opens track listing → tap a track to play; long-press a track for Play Next / Add to Queue.</li>
+            <li>Now Playing sheet (tap the pill): scrubber moves, lock screen + Control Center mirror the state, lyrics show if available (LRCLIB).</li>
+            <li>Heart icon on a Top Songs row → saves to your Apple Music Library. Save button on Now Playing sheet → same.</li>
+            <li>Sleep timer (moon icon on Now Playing sheet) counts down and pauses playback when it hits zero.</li>
+            <li>Skip-forward / skip-backward / play-pause work from the bar AND from lock screen / Control Center.</li>
+        </ul>
+
+        <h2>Per-artist drill-down (should all work)</h2>
+        <ul>
+            <li><strong>Top Songs</strong> — playable, with the heart for save.</li>
+            <li><strong>Albums</strong> — grid view; tap → track listing.</li>
+            <li><strong>Music Videos</strong> — full-screen video player on tap.</li>
+            <li><strong>Releases</strong> — upcoming + recent, with editorial notes when available.</li>
+            <li><strong>Shows</strong> — concerts near you (Within 25 / 50 / 100 mi). Tap "Buy Tickets" → Ticketmaster.</li>
+            <li><strong>Setlists</strong> — past show setlists from setlist.fm. Each expanded setlist now offers three actions: <em>Play Now</em> (drops matched tracks into Now Playing), <em>Queue</em> (appends to your queue), and <em>Playlist</em> (creates a saved Apple Music playlist). After Playlist runs, the success modal also offers Play Now / Add to Queue for the fresh list.</li>
+            <li><strong>News</strong> — clustered articles. Tap to open in-app reader.</li>
+            <li><strong>Similar Artists</strong> — tappable, drills into each.</li>
+        </ul>
+
+        <h2>Service-agnostic flows</h2>
+        <ul>
+            <li>Feed: artist news, pull-to-refresh, filter by artist / source / read-status.</li>
+            <li>Releases tab: same as artist-level Releases but across all your artists.</li>
+            <li>Shows tab: location-aware concert search.</li>
+            <li>Share extension: from the Apple Music share sheet → EQfluency → cross-platform links resolve in seconds.</li>
+            <li>Apple TV pairing: pair an Apple TV to host games or queue songs onto the TV's speakers.</li>
+        </ul>
+
+        <h2>What we already know is broken / limited</h2>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Apple Music Radio / stations:</strong> no programmatic API, so we don't expose a "create station from track" button. Working as intended.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Premium IAP records:</strong> the Premium toggle in Settings → Premium goes through the IAP flow; subscription records are still being finalized in App Store Connect. If the purchase loops, that's the known gap — not your problem.
+        </div>
+
+        <h2>Send feedback</h2>
+        <ul>
+            <li>Take a screenshot in TestFlight → "Send Beta Feedback" — easiest path, attaches your device + iOS version automatically.</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20Apple%20Music%20feedback">support@impostorsoftware.com</a> directly.</li>
+            <li>For UI bugs, a 5-second screen recording (Control Center → record icon) saves a lot of back-and-forth.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>

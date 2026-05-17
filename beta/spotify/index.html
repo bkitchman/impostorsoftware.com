@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Spotify testers</title>
+    <meta name="description" content="What to test in EQfluency build 224 if Spotify is your primary music service.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #8050E0;
+            --play-accent: #E07B2B;
+            --service-accent: #1DB954;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(29, 185, 84, 0.15);
+            color: var(--service-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.6rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        .join {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .build-card {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .build-card p:last-child { margin-bottom: 0; }
+        .limit {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--text-muted);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        .premium {
+            background: rgba(29, 185, 84, 0.08);
+            border-left: 3px solid var(--service-accent);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
+
+        <h1>Spotify testers</h1>
+        <span class="badge">Native playback · Premium-aware</span>
+
+        <p>Spotify works on EQfluency via the official iOS SDK — the Spotify app does the actual playback in the background while EQfluency drives it. A few flows are Spotify-Premium-gated (Spotify's API restriction, not ours). Help us verify the Premium gates surface cleanly instead of failing silently.</p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 224 (new setlist actions)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open any artist → Setlists → expand a setlist.</strong></p>
+            <ul>
+                <li>Three Spotify action buttons appear per setlist: <em>Play Now</em>, <em>Queue</em>, <em>Playlist</em>.</li>
+                <li><em>Play Now</em> → Spotify SDK resolves matched tracks and starts playback (Premium required for SDK control). If you're on Free, you should hit the "Premium required" sheet — not a silent failure.</li>
+                <li><em>Queue</em> → matched tracks append to your Spotify queue.</li>
+                <li><em>Playlist</em> → new Spotify playlist on your account. After it's created, the success modal also offers Play Now + Add to Queue for the fresh list.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 223 (tab bar redesign)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Scroll Feed, Artists, Releases, Shows, or any artist drill-down.</strong></p>
+            <ul>
+                <li>Scroll-top: full 6-item menu, with the full Now Playing pill above it when a Spotify track is playing.</li>
+                <li>Scroll down → menu collapses to two pills; mini player slides inline between them.</li>
+                <li>Scroll back to top → menu + full Now Playing pill return.</li>
+                <li>Long-press the player → "Clear Queue" appears. Tap → player disappears, queue empties.</li>
+                <li>Track title in the mini player should match what Spotify is actually playing (the SDK is the source of truth — if you skip in the Spotify app, the title here updates).</li>
+            </ul>
+        </div>
+
+        <h2>Connect Spotify</h2>
+        <ul>
+            <li>Install the Spotify app first if it isn't already.</li>
+            <li>Pulse → More → Settings → Music Services → Connect Spotify. OAuth opens; sign in.</li>
+            <li>If you have multiple Spotify accounts on the device, make sure the one with your library is the one signed into the Spotify app — the SDK plays for that account.</li>
+            <li>The picker opens immediately while your library loads.</li>
+        </ul>
+
+        <h2>Playback flows to verify</h2>
+        <ul>
+            <li>Tap any artist → Top Songs → tap a song. EQfluency should hand control to the Spotify app and start playing.</li>
+            <li>Mini player + full Now Playing reflect the current Spotify track. Skip-forward in EQfluency advances Spotify.</li>
+            <li>Tap an album in Artists → Albums. The "Play (Spotify)" button on a release card should launch playback into the Spotify app's player.</li>
+            <li>Save button on the Now Playing sheet → adds the track to your Spotify library (Liked Songs).</li>
+            <li>Now Playing scrubber is hidden for Spotify tracks (intentional — Spotify's SDK only ticks position on track change, so a moving scrubber would be misleading). Verify the bar still feels alive.</li>
+        </ul>
+
+        <div class="premium">
+            <strong style="color: var(--text-primary)">Spotify Premium required for some flows:</strong> playback control (play / pause / skip via the SDK) needs Premium. If you're on Free tier and tap play, you should see a friendly "Premium required" sheet — NOT a silent failure. Flag if you ever hit a dead button.
+        </div>
+
+        <h2>Per-artist drill-down</h2>
+        <ul>
+            <li><strong>Top Songs</strong> — playable (Premium required for SDK playback).</li>
+            <li><strong>Albums</strong> — merged grid with Apple Music albums if you have both connected. "Play (Spotify)" button on each release card.</li>
+            <li><strong>Releases</strong> — upcoming + recent.</li>
+            <li><strong>News / Shows / Setlists</strong> — service-agnostic, work the same as Apple Music users.</li>
+            <li><strong>Setlists</strong> — each expanded setlist now offers three Spotify actions: <em>Play Now</em> (resolves matched tracks and starts playback via Spotify SDK — Premium required), <em>Queue</em> (appends matched tracks to your Spotify queue), and <em>Playlist</em> (creates a Spotify playlist on your account; tap "Open in Spotify" to verify). After Playlist runs, the success modal also offers Play Now / Add to Queue for the fresh list.</li>
+        </ul>
+
+        <h2>Service-agnostic flows</h2>
+        <ul>
+            <li>Feed: artist news, no Spotify dependency.</li>
+            <li>Shows tab: location-aware concerts.</li>
+            <li>Apple TV pairing for games (when applicable — Apple Music side covers playback on the TV).</li>
+        </ul>
+
+        <h2>What's limited on Spotify (by Spotify's API)</h2>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Top tracks / top artists / recently-played:</strong> Spotify gates these endpoints behind Premium since February 2026. Free-tier Spotify users see a Premium-required gate; Premium users see the data.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Spotify Radio / stations:</strong> no public API. Working as intended.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Music videos:</strong> Spotify doesn't expose a video catalog via API. The Music Videos page on artists won't show Spotify items.
+        </div>
+
+        <h2>Send feedback</h2>
+        <ul>
+            <li>TestFlight → screenshot → "Send Beta Feedback" — easiest.</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20Spotify%20feedback">support@impostorsoftware.com</a>.</li>
+            <li>Especially helpful: if a Spotify action silently fails (no Premium sheet, no error), tell us which screen + which button. Those are the bugs we most want to catch this round.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — YouTube Music testers</title>
+    <meta name="description" content="What to test in EQfluency build 224 if YouTube Music is your primary music service.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #8050E0;
+            --play-accent: #E07B2B;
+            --service-accent: #FF0033;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 51, 0.14);
+            color: var(--service-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.6rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        .join {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .build-card {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .build-card p:last-child { margin-bottom: 0; }
+        .limit {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--text-muted);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
+
+        <h1>YouTube Music testers</h1>
+        <span class="badge">Discovery + video playback</span>
+
+        <p>YouTube Music is the discovery-and-videos service for EQfluency. Playback happens through the YouTube IFrame player (not the YouTube app), so tracks render as full videos with thumbnails. YouTube's API doesn't expose everything Apple Music or Spotify do, so a few features intentionally hide — flag anything that hangs or fails silently instead.</p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 224 (new setlist actions)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open any artist → Setlists → expand a setlist.</strong></p>
+            <ul>
+                <li>Three YouTube Music action buttons appear per setlist: <em>Play Now</em>, <em>Queue</em>, <em>Playlist</em>.</li>
+                <li><em>Play Now</em> → resolves matched tracks to YouTube videos and starts playing via the in-app IFrame player.</li>
+                <li><em>Queue</em> → matched videos append to your queue.</li>
+                <li><em>Playlist</em> → creates a real playlist on your YouTube account (capped at 25 tracks per setlist — see the API quota note below). Success modal also offers Play Now + Add to Queue for the fresh list.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 223 (tab bar redesign)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Scroll Feed, Artists, Releases, Shows, or any artist drill-down.</strong></p>
+            <ul>
+                <li>Scroll-top: full 6-item menu, with the full Now Playing pill above it when a YouTube Music video is playing.</li>
+                <li>Scroll down → menu collapses to two pills; mini player slides inline between them.</li>
+                <li>Scroll back to top → menu + full Now Playing pill return.</li>
+                <li>Long-press the player → "Clear Queue" appears. Tap → player disappears, queue empties.</li>
+            </ul>
+        </div>
+
+        <h2>Connect YouTube Music</h2>
+        <ul>
+            <li>Pulse → More → Settings → Music Services → Connect YouTube Music. Google OAuth opens; sign in and grant the requested scopes.</li>
+            <li>If you've connected before but it forces re-auth, that's the scope version bump (we add new permissions as features ship — read the consent screen).</li>
+            <li>The picker opens immediately while your Liked Music loads.</li>
+        </ul>
+
+        <h2>Playback flows to verify</h2>
+        <ul>
+            <li>Tap any artist → Top Videos (the YouTube Music equivalent of Top Songs) → tap one → opens the in-app video player.</li>
+            <li>Use the on-screen video controls + the EQfluency mini player both — they should stay in sync.</li>
+            <li>Skip-forward in the mini player advances to the next queued video.</li>
+            <li>Now Playing sheet: title + thumbnail update; lyrics work (LRCLIB pulls by title + artist, service-agnostic).</li>
+        </ul>
+
+        <h2>Per-artist drill-down</h2>
+        <ul>
+            <li><strong>Top Videos</strong> (YouTube Music–specific) — playable.</li>
+            <li><strong>Releases / Shows / Setlists / News</strong> — service-agnostic, work like the other services.</li>
+            <li><strong>Setlists</strong> — each expanded setlist now offers three YouTube Music actions: <em>Play Now</em> (resolves matched tracks to YouTube videos and plays them via the in-app IFrame player), <em>Queue</em> (appends matched videos to your queue), and <em>Playlist</em> (creates a real playlist on your YouTube account; tap "Open in YouTube" to verify — capped at 25 tracks per setlist due to the API quota described below). After Playlist runs, the success modal also offers Play Now / Add to Queue for the fresh list.</li>
+            <li><strong>Playlist Generator</strong> — seeded from your Liked Music (YouTube doesn't expose "recently played", so this is a curation snapshot, not a "lately" mix).</li>
+        </ul>
+
+        <h2>Service-agnostic flows</h2>
+        <ul>
+            <li>Feed: artist news, no YouTube dependency.</li>
+            <li>Shows tab: location-aware concert search.</li>
+            <li>Cross-service share: tap "Share" on any song → cross-platform links resolve.</li>
+        </ul>
+
+        <h2>What's limited on YouTube Music (by YouTube's API)</h2>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">No album browsing per artist.</strong> The YouTube Data API doesn't have an album endpoint — so the artist Albums page is empty if YouTube Music is your only connected service. (If you also have Apple Music or Spotify, those albums show.)
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">No "save / like" within EQfluency.</strong> YouTube Data API has no library-write endpoint for individual tracks. You can like via the YouTube app; EQfluency can read Likes (used as the Playlist Generator seed) but can't write them.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">No recently-played, no top-artist stats.</strong> Those endpoints don't exist in the public API.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">API quota:</strong> YouTube gives us 10,000 units / day across all users. Heavy operations (setlist-to-playlist generation = ~3,800 units per 25-track setlist) eat that budget fast — we cap them, but if you see a "YouTube Music quota exceeded" message, that's not a bug.
+        </div>
+
+        <h2>Send feedback</h2>
+        <ul>
+            <li>TestFlight → screenshot → "Send Beta Feedback" — easiest.</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20YouTube%20Music%20feedback">support@impostorsoftware.com</a>.</li>
+            <li>Especially helpful: if a button shows but does nothing on YouTube Music (instead of either working OR explaining why it's hidden), tell us where. Those are the gaps we most want to close before App Store submission.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>
