@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Apple Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 233 if Apple Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 234 if Apple Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,16 @@
         <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 234 (Premium plans load)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Premium (paywall sheet).</strong></p>
+            <ul>
+                <li>All 4 plans should resolve with prices: Plus $2.99/mo · $19.99/yr · Pro $5.99/mo · $44.99/yr, each offering a 1-week free trial.</li>
+                <li>Before 234, Swift was still requesting the pre-rebrand `socialsound_*` product IDs which don't exist in ASC under the LLC team, so the paywall would show empty / loading forever.</li>
+                <li>Don't actually complete a purchase — these are sandbox/USA-only test records.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 233 (Anonymous Analytics sheet readable)</h2>
         <div class="build-card">
