@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (228) · Last App Store submission target: the next one</p>
+        <p class="build">Current build: 1.7.0 (231) · Last App Store submission target: the next one</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,12 +166,15 @@
             </a>
         </div>
 
-        <h2>What changed in this build (228)</h2>
+        <h2>What changed in this build (231)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Queue Music: new Albums tab for games.</strong></p>
-            <p>Play → Games → pick any game → Queue Music now has a third tab (Albums) next to Songs and Search. Browse your Apple Music library albums in a 2-column grid, tap one to see its full track list, then tap any track for the same Play Now / Play Next / Add to Queue picker the Songs tab uses. The album header also gets quick <em>Play Album</em> and <em>Add Album</em> shortcuts. If you're paired to an Apple TV, tracks route to the TV; otherwise they play locally.</p>
-            <p>Reads from MusicKit, so the grid is your Apple Music library specifically — Spotify / YouTube Music testers will see an empty grid unless they also have Apple Music.</p>
-            <p>Everything from builds 223–227 still applies (scroll-collapse tab bar + always-on player; setlist Play Now / Queue / Playlist; multiplayer routing fixes; winner celebration on every game; TV Theme "Next Round" button).</p>
+            <p><strong style="color: var(--text-primary)">Three small fixes since 228.</strong></p>
+            <ul>
+                <li><em>231 — eager bottom-bar collapse.</em> The Pulse 6-item bottom bar now collapses on the first scroll movement (was 8pt of real scroll before). On a light Feed day, this means the "Show older articles" button at the bottom of the list is finally reachable instead of trapped under the expanded bar. Re-expands only when you're genuinely back at the top.</li>
+                <li><em>230 — Tracked section wired up.</em> More → My Stuff → Tracked finally tracks. Tap an artist badge on a Feed article, a track inside a release on the Releases tab, or the play (preview) button on a song in your Mixtape, and the item shows up under Tracked. De-duped, dismiss with the × on each row.</li>
+                <li><em>229 — launching no longer kills other apps' music + album track long-press.</em> Starting EQfluency while Apple Music / Spotify / YT Music is playing in another app no longer interrupts that audio (EQfluency only claims the audio session on the first in-app play). And in Play → Games → Queue Music → Albums, long-pressing a track in an album opens a quick Add to Queue / Play Next / Play Now menu — no confirmation dialog.</li>
+            </ul>
+            <p>Plus everything from 228 still applies (Queue Music Albums tab) and 223–227 (scroll-collapse bar, setlist actions, multiplayer routing fixes, winner celebration, TV Theme Next Round).</p>
         </div>
 
         <h2>How to send feedback</h2>

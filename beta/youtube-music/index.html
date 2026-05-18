@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — YouTube Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 228 if YouTube Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 231 if YouTube Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,38 @@
         <p>YouTube Music is the discovery-and-videos service for EQfluency. Playback happens through the YouTube IFrame player (not the YouTube app), so tracks render as full videos with thumbnails. YouTube's API doesn't expose everything Apple Music or Spotify do, so a few features intentionally hide — flag anything that hangs or fails silently instead.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 231 (eager bottom-bar collapse)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">On Pulse, scroll the Feed (or any tab with a list).</strong></p>
+            <ul>
+                <li>The 6-item bottom bar should collapse to the small leading pill + now-playing + side-switch layout on the very first scroll movement — not after 8pt of scroll like before.</li>
+                <li>On a light Feed day, this lets you reach the "Show older articles" button at the bottom of the list; before, it was trapped under the expanded bar.</li>
+                <li>Scroll back to the top and the full 6-item bar should re-expand. Tiny rubber-band wobble at the top should NOT spuriously re-expand.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 230 (Tracked section wired up)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open More → My Stuff. The "Tracked" section had an empty hint promising tap-to-track from Feed / Releases / Mixtape — but no tap actually wired into it before 230.</strong></p>
+            <ul>
+                <li><em>Feed</em>: tap an artist badge on any article card. The artist should appear in My Stuff → Tracked.</li>
+                <li><em>Releases</em>: tap a track inside an inline release track list. The album (not the song) gets tracked.</li>
+                <li><em>Mixtape</em>: tap the play (preview) button on any song. The song gets tracked.</li>
+                <li>Re-tapping the same item should NOT double-track.</li>
+                <li>The × on each Tracked row still untracks.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 229 (non-disruptive launch + album track long-press)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two small but visible behavior changes.</strong></p>
+            <ul>
+                <li><em>Launching does NOT stop other music</em>: start YouTube Music in the YT Music app, lock the phone, launch EQfluency. YT Music should keep playing. Browse Pulse / Play / Settings without ever playing in-app — YT Music should never be interrupted.</li>
+                <li><em>First in-app play</em>: after the previous test, tap any Top Songs row. First-play should work; may have a ~100–500ms initial buffer (one-shot per session).</li>
+                <li><em>Album track long-press</em>: Play → Games → Queue Music → Albums (Apple Music library only — YT Music testers without Apple Music will see this tab empty, expected). If you have any Apple Music library content, long-pressing a track in an album shows an <em>Add to Queue / Play Next / Play Now</em> context menu — no confirmation dialog needed.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 228 (Queue Music — Albums tab)</h2>
         <div class="build-card">
