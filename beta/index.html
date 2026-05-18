@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (232) · Last App Store submission target: the next one</p>
+        <p class="build">Current build: 1.7.0 (233) · Last App Store submission target: the next one</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,9 +166,13 @@
             </a>
         </div>
 
-        <h2>What changed in this build (232)</h2>
+        <h2>What changed in this build (233)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Four small fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Five small fixes since 228.</strong></p>
+            <ul style="margin-bottom: 1rem">
+                <li><em>233 — Anonymous Analytics sheet readable.</em> Settings → Pulse → Data &amp; Privacy → "Anonymous Analytics" now renders on a deep purple-tinted dark background with white text. Before 233 the sheet was white-on-white in light mode (closes #56). Premium paywall was already fixed in an earlier build.</li>
+            </ul>
+            <p><strong style="color: var(--text-primary)">Earlier changes still apply:</strong></p>
             <ul>
                 <li><em>232 — return to last tab on relaunch.</em> Pulse and Play now remember which tab you were on across app launches. Switch to Pulse → Artists, force-quit, and you come back to Artists instead of Feed. (Side itself — Pulse vs Play — was already persistent.) Not yet: nav-stack depth within a tab.</li>
                 <li><em>231 — eager bottom-bar collapse.</em> The Pulse 6-item bottom bar collapses on the first scroll movement (was 8pt of real scroll before). On a light Feed day, the "Show older articles" button at the bottom is finally reachable. Re-expands only when fully back at the top.</li>
