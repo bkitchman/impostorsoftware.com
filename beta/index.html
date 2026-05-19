@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (239) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
+        <p class="build">Current build: 1.7.0 (240) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,11 +166,12 @@
             </a>
         </div>
 
-        <h2>What changed in this build (239)</h2>
+        <h2>What changed in this build (240)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Eleven fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Twelve fixes since 228.</strong></p>
             <ul style="margin-bottom: 1rem">
-                <li><em>239 — Hangman hints work without Apple Music.</em> Audio sample + text title hints switched from MusicKit catalog to the public iTunes Search API. Spotify-only and YT-Music-only testers can now use both hints (they previously silently failed). Audio sample plays the full 30s preview.</li>
+                <li><em>240 — Hangman hint reliability + 15s sample cap.</em> First hint no longer renders blank if you tap Get a Hint before iTunes resolves — shows "Looking up hint…" placeholder. Audio sample no longer gets stuck on "Loading…" — added 8s iTunes timeout. Sample now plays 15s (was 30s).</li>
+                <li><em>239 — Hangman hints work without Apple Music.</em> Audio sample + text title hints switched from MusicKit catalog to the public iTunes Search API. Spotify-only and YT-Music-only testers can now use both hints.</li>
                 <li><em>238 — Hangman hint: real titles, not letter counts.</em> Musical Hangman's hint button (after 3 wrong) used to fall back to "X letters, Y words" when no genre metadata was available. Replaced with an Apple Music catalog lookup: hint now reads "One of their songs: <em>Title</em>" or falls back to an album title. (239 swaps the data source to iTunes Search for cross-service compatibility.)</li>
                 <li><em>237 — gray out notification toggles when iOS push is off.</em> Per-artist Shows / Releases / Alerts toggles on Pulse → Artists and Artist Detail visually dim and refuse taps when iOS-level Notifications for EQfluency are off. News stays interactive (Feed filter, not push). Artist Detail surfaces an "Open iOS Settings" shortcut button when push is denied. Auto-refreshes on foreground.</li>
                 <li><em>236 — Musical Hangman: empty-state fix + opt-in hints.</em> Bug fix: without an Apple Music library, the game used to land at "Game Over — It was:" with an empty artist. Now you get a "No artists to guess" empty state. Two new opt-in hint buttons: "Get a Hint" at 3 wrong guesses (text), "Hear Sample" at 4 wrong (plays a 10-second clip from one of the artist's top songs).</li>
