@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (235) · Last App Store submission target: the next one</p>
+        <p class="build">Current build: 1.7.0 (236) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,10 +166,11 @@
             </a>
         </div>
 
-        <h2>What changed in this build (235)</h2>
+        <h2>What changed in this build (236)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Seven fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Eight fixes since 228.</strong></p>
             <ul style="margin-bottom: 1rem">
+                <li><em>236 — Musical Hangman: empty-state fix + opt-in hints.</em> Bug fix: without an Apple Music library, the game used to land at "Game Over — It was:" with an empty artist. Now you get a "No artists to guess" empty state. Two new opt-in hint buttons: "Get a Hint" at 3 wrong guesses (text), "Hear Sample" at 4 wrong (plays a 10-second clip from one of the artist's top songs).</li>
                 <li><em>235 — paywall tier toggle.</em> Settings → Premium leads with a Plus / Pro pill picker; below that, exactly 2 plan cards (Monthly / Annual) for the selected tier. Benefits list is tier-aware (Plus shows its 4 features; Pro shows "Everything in Plus +" with Remote Multiplayer + Custom Themes). Annual cards display a SAVE X% badge computed live from prices.</li>
                 <li><em>234 — Premium plans actually load.</em> StoreKit was asking for old `socialsound_*` product IDs from before the LLC rebrand. The 4 ASC records were recreated with `_v2` IDs (Apple permanently tombstones deleted product IDs), and Swift now points at them. Settings → Premium resolves all 4 plans with prices and a 1-week free trial.</li>
                 <li><em>233 — Anonymous Analytics sheet readable.</em> Settings → Pulse → Data &amp; Privacy → "Anonymous Analytics" now renders on a deep purple-tinted dark background with white text. Before 233 the sheet was white-on-white in light mode (closes #56). Premium paywall was already fixed in an earlier build.</li>
