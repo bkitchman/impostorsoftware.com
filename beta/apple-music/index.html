@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Apple Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 240 if Apple Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 241 if Apple Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,18 @@
         <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 241 (Official Twitter/Instagram/YouTube/Threads/Vimeo/TikTok links per artist)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Drill into any well-known artist.</strong></p>
+            <ul>
+                <li>A new "Official accounts" section should appear above the existing hashtag rows, with direct links to the artist's verified Twitter (X), Instagram, YouTube, Threads, Vimeo, and TikTok pages. Sourced from Wikidata (cached server-side for 30 days).</li>
+                <li>Tap a row → opens the native app at the artist's page if installed, otherwise opens the web URL in Safari.</li>
+                <li>Existing hashtag rows for Instagram + TikTok are still there, now labeled "See what fans are saying" when the new Official accounts section is present.</li>
+                <li>Drill into an obscure / manually-added artist that isn't in Wikidata: only the hashtag rows should appear (header reads "Social", same as before).</li>
+                <li>Each tap fires a typed UsageTracker event (one per platform) so the dashboard can rank service popularity.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 240 (Hangman hint reliability + 15s sample cap)</h2>
         <div class="build-card">
