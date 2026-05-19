@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Apple Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 241 if Apple Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 242 if Apple Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,19 @@
         <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 242 (Share text auto-appends #ArtistName #EQfluency)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Every share path now appends the artist hashtag + app hashtag to the bottom of the body so social platforms pick them up as searchable tags.</strong></p>
+            <ul>
+                <li>Pulse → tap any Feed article → tap Share → tap any social row chip (Twitter, Threads, Mastodon, Bluesky, Instagram). The composer should open with the headline + URL + "Shared via EQfluency", a blank line, then a final line reading <code>#ArtistName #EQfluency</code>. Artist hashtag preserves capitalization (Taylor Swift → <code>#TaylorSwift</code>, AC/DC → <code>#ACDC</code>, Twenty One Pilots → <code>#TwentyOnePilots</code>).</li>
+                <li>SMS / email / Copy paths on the same Article Share Sheet should include the same hashtag tail — so copy-pasting into any text field carries them.</li>
+                <li>Now Playing → Share song or album: tail should read <code>#ArtistName #EQfluency</code>.</li>
+                <li>Shows → tap a concert → Share: same tail with the artist's hashtag.</li>
+                <li>Playlist share + Game results final-score share: tail should be just <code>#EQfluency</code> (no per-artist context).</li>
+                <li>"Shared via EQfluency" attribution line still appears above the hashtag line (unchanged from 241).</li>
+            </ul>
+        </div>
 
         <h2>Verify build 241 (Official Twitter/Instagram/YouTube/Threads/Vimeo/TikTok links per artist)</h2>
         <div class="build-card">
