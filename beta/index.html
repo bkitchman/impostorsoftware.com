@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (242) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
+        <p class="build">Current build: 1.7.0 (243) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,10 +166,11 @@
             </a>
         </div>
 
-        <h2>What changed in this build (242)</h2>
+        <h2>What changed in this build (243)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Fourteen fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Fifteen fixes since 228.</strong></p>
             <ul style="margin-bottom: 1rem">
+                <li><em>243 — Play Stats split by Solo / Multiplayer with W / L / Win%.</em> Play → Profile stats card rebuilt with an Overall rail, Solo + Multi rails when applicable, and per-game cards (sorted by most-recently-played) that expand into Solo + Multi sub-rows when both modes have data. Win = top non-zero scorer; Loss = in the scoreboard but not the winner. Storage keys bumped to v2 — old leaderboard data is wiped on first launch of 243 (intentional fresh start).</li>
                 <li><em>242 — Share text auto-appends <code>#ArtistName #EQfluency</code>.</em> Every share path (Feed article, song, album, concert, etc.) now appends a per-artist hashtag plus the app hashtag at the bottom of the body, so posting to Twitter / Threads / Instagram / Bluesky / Mastodon picks them up as searchable tags. Capitalization preserved (Taylor Swift → <code>#TaylorSwift</code>, AC/DC → <code>#ACDC</code>). SMS / email / Copy paths get the same tail.</li>
                 <li><em>241 — Official artist account links on Artist Detail.</em> New "Official accounts" section with direct links to the artist's verified Twitter / Instagram / YouTube / Threads / Vimeo / TikTok pages. Sourced from Wikidata, cached server-side for 30 days. Existing hashtag rows ("See what fans are saying") still appear below.</li>
                 <li><em>240 — Hangman hint reliability + 15s sample cap.</em> First hint no longer renders blank if you tap Get a Hint before iTunes resolves — shows "Looking up hint…" placeholder. Audio sample no longer gets stuck on "Loading…" — added 8s iTunes timeout. Sample now plays 15s (was 30s).</li>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Apple Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 242 if Apple Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 243 if Apple Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,18 @@
         <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 243 (Play Stats split by Solo / Multiplayer with W/L/Win%)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Profile stats card was rebuilt. Storage was wiped on launch — the aggregate Leaderboard reads "No wins yet" intentionally on first launch of 243.</strong></p>
+            <ul>
+                <li>Play any game solo (1 player). Open Play → Profile. The stats card should show an Overall rail (W / L / %), a Solo rail with matching numbers, and a per-game card under "By Game" with no Solo/Multi sub-rows (only one mode has data).</li>
+                <li>Play a multi-player session (2+ devices paired). Profile should now also show a Multiplayer rail in the overall summary, and the per-game card for that game should expand with Solo + Multi sub-rows below its header.</li>
+                <li>Sanity-check every game (Bingo, Album Reveal, Mystery DJ, Music Video, TV Themes, Team Quiz, Mixtape Trivia) — finishing a session should add a per-game card with the right icon + label.</li>
+                <li>A "win" is being the session's top non-zero scorer. A "loss" is appearing in the scoreboard without winning (includes the 0-0 case where nobody scored).</li>
+                <li>Reset leaderboard from the Leaderboard toolbar → confirm. Profile stats card should snap back to "No sessions yet".</li>
+            </ul>
+        </div>
 
         <h2>Verify build 242 (Share text auto-appends #ArtistName #EQfluency)</h2>
         <div class="build-card">
