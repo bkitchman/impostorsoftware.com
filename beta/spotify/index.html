@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Spotify testers</title>
-    <meta name="description" content="What to test in EQfluency build 236 if Spotify is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 237 if Spotify is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -120,6 +120,17 @@
         <p>Spotify works on EQfluency via the official iOS SDK — the Spotify app does the actual playback in the background while EQfluency drives it. A few flows are Spotify-Premium-gated (Spotify's API restriction, not ours). Help us verify the Premium gates surface cleanly instead of failing silently.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 237 (gray out notification toggles when iOS push is off)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Flip iOS Settings → Notifications → EQfluency between OFF and ON.</strong></p>
+            <ul>
+                <li>OFF: per-artist Shows / Releases / Alerts icons gray out + refuse taps on the Artists list and inside Artist Detail. News stays interactive (it's a Feed filter, not push).</li>
+                <li>Artist Detail footer changes to an explainer with an "Open iOS Settings" button.</li>
+                <li>ON: no regression — everything works as before.</li>
+                <li>Toggling iOS Settings without relaunch should update the gray-out state on next foreground.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 236 (Hangman: empty-state fix + opt-in hints)</h2>
         <div class="build-card">
