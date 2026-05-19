@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — YouTube Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 244 if YouTube Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 246 if YouTube Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,15 @@
         <p>YouTube Music is the discovery-and-videos service for EQfluency. Playback happens through the YouTube IFrame player (not the YouTube app), so tracks render as full videos with thumbnails. YouTube's API doesn't expose everything Apple Music or Spotify do, so a few features intentionally hide — flag anything that hangs or fails silently instead.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 246 (paywall cleanup + redeem-code button)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Cross-service change — paywall lives in Settings regardless of music service.</strong></p>
+            <ul>
+                <li>Settings → Premium → Pro pill. Pro benefits list now shows only "Remote Multiplayer" as the Plus-additive perk (the previous "Custom Themes" row was removed).</li>
+                <li>New "Have a code? Redeem it here." button on the same paywall — Apple offer-code redemption sheet.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 244 (Musical Hangman registers in Play Stats + concert push cooldown)</h2>
         <div class="build-card">

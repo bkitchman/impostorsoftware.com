@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (244) · App Store submission: build 235 in review · Last App Store submission target: build 235</p>
+        <p class="build">Current build: 1.7.0 (246) · App Store submission: build 244 attached · Pending submit for review</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -166,10 +166,12 @@
             </a>
         </div>
 
-        <h2>What changed in this build (244)</h2>
+        <h2>What changed in this build (246)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Sixteen fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Eighteen fixes since 228.</strong></p>
             <ul style="margin-bottom: 1rem">
+                <li><em>246 — Founder + family permanent Pro override (internal).</em> Added an `OwnerEntitlement` static comp list of install UUIDs that get permanent .pro tier regardless of StoreKit state. No tester-visible behavior change. Reminder logged to strip the 5-tap dev override reveal once App Store approves the launch build.</li>
+                <li><em>245 — Paywall cleanup + redeem-code button.</em> Dropped "Custom Themes" from Pro benefits (feature not on roadmap). New "Have a code? Redeem it here." button between Subscribe and Restore — opens Apple's offer-code redemption sheet so beta-tester thank-you codes can be applied without leaving the app.</li>
                 <li><em>244 — Musical Hangman registers in Play Stats + concert push cooldown.</em> Hangman was missing from the GameLeaderboard enum entirely, so wins/losses never reached the stats pipeline. Now every Hangman round (win or lose) shows up on the Play → Profile stats card with Wins / Losses / Win %, on the aggregate Leaderboard tab, and in Game History. Backend: concert push notifications now respect a 7-day per-artist cooldown to fix "too many pushes for the same artist" — title also pivoted to "X is on tour · N dates" and the deep link lands on the per-artist Shows page so users can filter by location.</li>
                 <li><em>243 — Play Stats split by Solo / Multiplayer with W / L / Win%.</em> Play → Profile stats card rebuilt with an Overall rail, Solo + Multi rails when applicable, and per-game cards (sorted by most-recently-played) that expand into Solo + Multi sub-rows when both modes have data. Win = top non-zero scorer; Loss = in the scoreboard but not the winner. Storage keys bumped to v2 — old leaderboard data is wiped on first launch of 243 (intentional fresh start).</li>
                 <li><em>242 — Share text auto-appends <code>#ArtistName #EQfluency</code>.</em> Every share path (Feed article, song, album, concert, etc.) now appends a per-artist hashtag plus the app hashtag at the bottom of the body, so posting to Twitter / Threads / Instagram / Bluesky / Mastodon picks them up as searchable tags. Capitalization preserved (Taylor Swift → <code>#TaylorSwift</code>, AC/DC → <code>#ACDC</code>). SMS / email / Copy paths get the same tail.</li>
