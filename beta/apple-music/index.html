@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EQfluency Beta — Apple Music testers</title>
-    <meta name="description" content="What to test in EQfluency build 238 if Apple Music is your primary music service.">
+    <meta name="description" content="What to test in EQfluency build 239 if Apple Music is your primary music service.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
@@ -113,6 +113,16 @@
         <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
 
         <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 239 (Hangman hints work without Apple Music)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Musical Hangman hints switched from MusicKit to the public iTunes Search API so they work for every tester regardless of which music service is connected.</strong></p>
+            <ul>
+                <li>Audio sample at 4 wrong now plays the full ~30s iTunes preview instead of capping at 10s. Stops at the natural clip end.</li>
+                <li>Apple Music tester check: no regression, hints behave the same as 238 (genre first, then title).</li>
+                <li>Spotify / YT-Music-only tester check: previously "Hear Sample" always ended at "No Sample Found" because the MusicKit fetch needed Apple Music auth. Now it should play.</li>
+            </ul>
+        </div>
 
         <h2>Verify build 238 (Hangman hint: real titles, not letter counts)</h2>
         <div class="build-card">
