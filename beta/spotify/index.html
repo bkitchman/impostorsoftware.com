@@ -9,8 +9,8 @@
     <style>
         :root {
             --brand-primary: #7333E6;
-            --pulse-accent: #8050E0;
-            --play-accent: #E07B2B;
+            --pulse-accent: #E040E0;
+            --play-accent: #28B4F0;
             --service-accent: #1DB954;
             --bg-dark: #1A0A26;
             --bg-mid: #251038;
@@ -115,7 +115,15 @@
         <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
 
         <h1>Spotify testers</h1>
-        <span class="badge">Native playback · Premium-aware</span>
+        <span class="badge">Temporarily paused · Pending Spotify approval</span>
+
+        <div style="border:1px solid #d9534f;background:rgba(217,83,79,0.12);border-radius:12px;padding:1rem 1.25rem;margin:1.25rem 0;">
+            <p style="margin:0;color:var(--text-primary);font-weight:600;">Spotify is temporarily unavailable.</p>
+            <p style="margin:0.5rem 0 0;">Spotify's Web API only allows a small, manually-approved set of testers until they review our request for expanded access — which they won't do until the app reaches 250k monthly active users. So the Spotify toggle is grayed out as <em>"Pending Spotify approval"</em> in the current build, and there's no public Spotify connection until they approve us.</p>
+            <p style="margin:0.5rem 0 0;">In the meantime, connect <strong>Apple Music</strong> or <strong>YouTube Music</strong> instead — your library, news, shows, setlists, games, and everything built on it work exactly the same. Cross-platform link sharing still produces Spotify links too. We'll flip Spotify back on the moment Spotify approves the quota.</p>
+        </div>
+
+        <p style="opacity:0.7;">The notes below describe the Spotify integration as it will work once it's re-enabled — kept for reference.</p>
 
         <p>Spotify works on EQfluency via the official iOS SDK — the Spotify app does the actual playback in the background while EQfluency drives it. A few flows are Spotify-Premium-gated (Spotify's API restriction, not ours). Help us verify the Premium gates surface cleanly instead of failing silently.</p>
 

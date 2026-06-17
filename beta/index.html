@@ -12,8 +12,8 @@
     <style>
         :root {
             --brand-primary: #7333E6;
-            --pulse-accent: #8050E0;
-            --play-accent: #E07B2B;
+            --pulse-accent: #E040E0;
+            --play-accent: #28B4F0;
             --bg-dark: #1A0A26;
             --bg-mid: #251038;
             --text-primary: #FFFFFF;
@@ -137,7 +137,7 @@
         <a href="/" class="back">&larr; Back to Impostor Software</a>
 
         <h1>EQfluency Beta</h1>
-        <p class="build">Current build: 1.7.0 (246) · App Store submission: build 244 attached · Pending submit for review</p>
+        <p class="build">Current build: 1.7.0 (251) · App Store submission: 251 ships the Apple-required EULA/Privacy links + permission-priming fix to clear the latest rejection · ready to resubmit</p>
 
         <p class="lede">
             EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
@@ -157,8 +157,8 @@
                 <div class="tile-sub">Full feature set — every flow.</div>
             </a>
             <a class="tile" href="/beta/spotify">
-                <div class="tile-name">Spotify</div>
-                <div class="tile-sub">Native playback + library reads.</div>
+                <div class="tile-name">Spotify <span style="font-size:0.7em;color:#d9534f;">· Paused</span></div>
+                <div class="tile-sub">Temporarily unavailable — pending Spotify approval.</div>
             </a>
             <a class="tile" href="/beta/youtube-music">
                 <div class="tile-name">YouTube Music</div>
@@ -166,10 +166,15 @@
             </a>
         </div>
 
-        <h2>What changed in this build (246)</h2>
+        <h2>What changed in this build (251)</h2>
         <div class="scope">
-            <p><strong style="color: var(--text-primary)">Eighteen fixes since 228.</strong></p>
+            <p><strong style="color: var(--text-primary)">Twenty-three fixes since 228.</strong></p>
             <ul style="margin-bottom: 1rem">
+                <li><em>251 — Apple App Review fixes + rejoin-active-game banner.</em> <strong>(a)</strong> Subscription paywall now shows the selected product title + length + price, an auto-renewal disclosure block, and functional Terms of Use (EULA) + Privacy Policy links — required by guideline 3.1.2(a) and missing in the previous submission. <strong>(b)</strong> Permission-priming sheets in the tutorial flow now use "Continue" instead of "Enable [Permission]" as the CTA and no longer offer a "Maybe later" skip path before the system prompt (post-denial recovery flow keeps Open Settings + skip — Apple's guidance is specifically about the pre-prompt priming). <strong>(c)</strong> Beta-tester ask: when a hosted game is mid-round and you've dismissed the guess sheet (accidental swipe, app backgrounded), GamesView now shows a rejoin banner at the top so you can drop right back in without restarting the round.</li>
+                <li><em>250 — Album Cover Reveal is solo-only.</em> Removed the multi-player entry points from every host surface (phone host control panel, TV games hub, Mac host view). Phone Games-tab solo flow remains; SOLO badge on the card title. Game logic + round-end leaderboard strip unchanged.</li>
+                <li><em>249 — Beta-tester feedback batch.</em> Four player-facing improvements: <strong>(1)</strong> Music Video clips now start 8 seconds in — Apple's preview opens with a static title card that was giving the answer away; <strong>(2)</strong> Every guess commit (Bingo square tap, multiple-choice answer, typed artist, Team Quiz buzz) now plays a soft 70ms chime on your phone — in a room of phones you'll naturally hear the "click click click" of everyone playing which adds social pressure / excitement; <strong>(3)</strong> Album Reveal / Music Video / TV Themes / Mystery DJ / Mixtape Trivia round-end views now show gold/silver/bronze rank badges + a "YOU" highlight so you know exactly where you stand; <strong>(4)</strong> Music Bingo gains a new "Winners" picker in the theme lobby — pick Single Winner (first bingo wins, today's behavior) or Top 3 (1st = 3 pts, 2nd = 2 pts, 3rd = 1 pt; round keeps running until 3 players bingo or the song pool runs out).</li>
+                <li><em>248 — Music Bingo fix: filter MusicVideo entries out of song pools.</em> macOS Bingo hosts saw "no theme is returning enough songs" because Apple's curated playlists ("Today's Hits", "Pop Throwbacks", "Rock Anthems"…) mix MusicVideo versions of songs alongside the audio Songs, and our pool builder counted both. Audio-only count was dropping below the 24-song deal threshold. Also: now walks all 10 search candidates instead of just the top one (Apple sometimes ranks a music-video-flavored playlist first), and refreshes existing pool caches so the fix takes effect immediately. iOS / iPadOS / tvOS hosts were less likely to hit this because their storefront returns fewer MVs, but the fix applies everywhere.</li>
+                <li><em>247 — Device-agnostic copy on Play-side host toggle.</em> Replaced iPhone-specific labels with device-agnostic language so the iPad host experience reads correctly. "Host on this iPhone" → "Host on this device", matching changes across the headphones-mode card, Team Quiz blurb, grayed-game tooltip, and connected-peer count. Pure copy change, no behavior delta. Backend: usage tracker now stamps a `platform` field (ios / android / macos / tvos) so the admin dashboard can split installs per platform.</li>
                 <li><em>246 — Founder + family permanent Pro override (internal).</em> Added an `OwnerEntitlement` static comp list of install UUIDs that get permanent .pro tier regardless of StoreKit state. No tester-visible behavior change. Reminder logged to strip the 5-tap dev override reveal once App Store approves the launch build.</li>
                 <li><em>245 — Paywall cleanup + redeem-code button.</em> Dropped "Custom Themes" from Pro benefits (feature not on roadmap). New "Have a code? Redeem it here." button between Subscribe and Restore — opens Apple's offer-code redemption sheet so beta-tester thank-you codes can be applied without leaving the app.</li>
                 <li><em>244 — Musical Hangman registers in Play Stats + concert push cooldown.</em> Hangman was missing from the GameLeaderboard enum entirely, so wins/losses never reached the stats pipeline. Now every Hangman round (win or lose) shows up on the Play → Profile stats card with Wins / Losses / Win %, on the aggregate Leaderboard tab, and in Game History. Backend: concert push notifications now respect a 7-day per-artist cooldown to fix "too many pushes for the same artist" — title also pivoted to "X is on tour · N dates" and the deep link lands on the per-artist Shows page so users can filter by location.</li>
