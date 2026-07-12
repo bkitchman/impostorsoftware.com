@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — EQfluency · Impostor Software LLC</title>
-    <meta name="description" content="Get help with EQfluency. Service-by-service feature compatibility, FAQs, and contact info.">
+    <title>Support — SocialSound · Impostor Software LLC</title>
+    <meta name="description" content="Get help with SocialSound. Service-by-service feature compatibility, FAQs, and contact info.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <style>
         :root {
             --brand-primary: #7333E6;
-            --brand-secondary: #E07B2B;
-            --brand-tertiary: #8050E0;
+            --brand-secondary: #28B4F0;
+            --brand-tertiary: #E040E0;
             --bg-dark: #1A0A26;
             --bg-mid: #251038;
             --text-primary: #FFFFFF;
@@ -65,7 +65,7 @@
             font-size: 0.9rem;
         }
         .contact-card {
-            background: linear-gradient(135deg, rgba(115, 51, 230, 0.15), rgba(224, 123, 43, 0.08));
+            background: linear-gradient(135deg, rgba(115, 51, 230, 0.15), rgba(40, 180, 240, 0.08));
             border: 1px solid rgba(115, 51, 230, 0.3);
             border-radius: 14px;
             padding: 1.5rem;
@@ -243,19 +243,19 @@
 <body>
     <div class="container">
         <a href="/" class="back">&larr; Back to Impostor Software</a>
-        <h1>EQfluency Support</h1>
+        <h1>SocialSound Support</h1>
         <p class="updated">Last updated: May 18, 2026</p>
 
         <p>Need help, found a bug, or have a feature idea? Use this page to figure out which features work with your music service, then check the FAQ. Anything not answered here — email us directly.</p>
 
         <div class="contact-card">
             <p><strong style="color: var(--text-primary);">Email us:</strong></p>
-            <p><a href="mailto:contact@impostorsoftware.com?subject=EQfluency%20Support">contact@impostorsoftware.com</a></p>
+            <p><a href="mailto:contact@impostorsoftware.com?subject=SocialSound%20Support">contact@impostorsoftware.com</a></p>
             <p style="font-size: 0.85rem; opacity: 0.7;">Most replies within 1 business day. Include your iOS / iPadOS / tvOS / macOS version and a description of the issue. Screenshots help.</p>
         </div>
 
         <h2>What works with my music service?</h2>
-        <p>EQfluency is designed around Apple Music — the deepest integration is there. Spotify and YouTube Music are first-class for the Pulse side (news, releases, shows, share extension) but the Play side (party games) is mostly Apple-Music-driven on the hosting device.</p>
+        <p>SocialSound is designed around Apple Music — the deepest integration is there. Spotify and YouTube Music are first-class for the Pulse side (news, releases, shows, share extension) but the Play side (party games) is mostly Apple-Music-driven on the hosting device.</p>
 
         <div class="matrix">
             <table>
@@ -384,15 +384,15 @@
         <h3>Choosing a music service</h3>
 
         <details class="faq">
-            <summary>Do I need Apple Music to use EQfluency?</summary>
+            <summary>Do I need Apple Music to use SocialSound?</summary>
             <div class="answer">
-                <p>No — Apple Music is one of three supported services. EQfluency works with <span class="chip apple">Apple Music</span> <span class="chip spotify">Spotify</span> <span class="chip youtube">YouTube Music</span> for the Pulse side (news, releases, concerts, share extension).</p>
+                <p>No — Apple Music is one of three supported services. SocialSound works with <span class="chip apple">Apple Music</span> <span class="chip spotify">Spotify</span> <span class="chip youtube">YouTube Music</span> for the Pulse side (news, releases, concerts, share extension).</p>
                 <p>That said, Apple Music has the deepest integration. If you want to host party games on your iPhone, Apple Music is currently required because the iPhone plays the music to the room and the broadcast uses Apple's MusicKit framework.</p>
             </div>
         </details>
 
         <details class="faq">
-            <summary>Can I use EQfluency without any music service connected?</summary>
+            <summary>Can I use SocialSound without any music service connected?</summary>
             <div class="answer">
                 <p>You can install the app and browse, but most flows go empty until you connect at least one service: artist news has nothing to feed, releases has nothing to track, games can't pick artists. Connect any one of the three to unlock the experience.</p>
                 <p>You don't need a paid subscription to the service — just an account linked through the service's sign-in. Some flows (Spotify in-app playback, for example) <em>do</em> require a paid tier on the service itself.</p>
@@ -402,7 +402,7 @@
         <details class="faq">
             <summary>I have Apple Music but it's not free — does Premium include it?</summary>
             <div class="answer">
-                <p>No. EQfluency Premium ($2.99/mo and up) is separate from your Apple Music subscription. Premium removes ads inside EQfluency, raises the followed-artist cap, and adds concert push alerts. It doesn't include or replace Apple Music itself — you keep paying Apple for that the same way you always have.</p>
+                <p>No. SocialSound Premium ($2.99/mo and up) is separate from your Apple Music subscription. Premium removes ads inside SocialSound, raises the followed-artist cap, and adds concert push alerts. It doesn't include or replace Apple Music itself — you keep paying Apple for that the same way you always have.</p>
             </div>
         </details>
 
@@ -411,7 +411,7 @@
         <details class="faq">
             <summary>Why is Apple Music the "first-class" service?</summary>
             <div class="answer">
-                <p>Three reasons: <strong>library access</strong> (MusicKit gives EQfluency direct read access to your library, so games can pick from artists you actually like), <strong>playback</strong> (Apple's <code>ApplicationMusicPlayer</code> framework can drive audio in-app and across paired devices, which is how iPhone-as-host works), and <strong>catalog</strong> (search + previews for hint sounds, album artwork, top tracks).</p>
+                <p>Three reasons: <strong>library access</strong> (MusicKit gives SocialSound direct read access to your library, so games can pick from artists you actually like), <strong>playback</strong> (Apple's <code>ApplicationMusicPlayer</code> framework can drive audio in-app and across paired devices, which is how iPhone-as-host works), and <strong>catalog</strong> (search + previews for hint sounds, album artwork, top tracks).</p>
                 <p>Spotify's iOS SDK can play music but can't broadcast to other devices the way MusicKit can; YouTube Music's API exposes search and OAuth but doesn't expose a full library to read from.</p>
             </div>
         </details>
@@ -419,7 +419,7 @@
         <details class="faq">
             <summary>Does Apple Music's Family Sharing plan work?</summary>
             <div class="answer">
-                <p>Yes. Anyone with Apple Music access (Individual, Family, Student, or via Apple One) can connect EQfluency. Each family member's connection reads <em>their own</em> library, not the family organizer's.</p>
+                <p>Yes. Anyone with Apple Music access (Individual, Family, Student, or via Apple One) can connect SocialSound. Each family member's connection reads <em>their own</em> library, not the family organizer's.</p>
             </div>
         </details>
 
@@ -442,9 +442,9 @@
         </details>
 
         <details class="faq">
-            <summary>Why does the EQfluency Spotify integration need to be re-authorized sometimes?</summary>
+            <summary>Why does the SocialSound Spotify integration need to be re-authorized sometimes?</summary>
             <div class="answer">
-                <p>Spotify's OAuth tokens expire on a regular cycle (and sometimes after a Spotify password change or sign-out elsewhere). EQfluency refreshes silently most of the time, but if the refresh fails you'll see a "Reconnect Spotify" prompt the next time you open a Spotify-dependent screen. Tap it and you're back in 5 seconds.</p>
+                <p>Spotify's OAuth tokens expire on a regular cycle (and sometimes after a Spotify password change or sign-out elsewhere). SocialSound refreshes silently most of the time, but if the refresh fails you'll see a "Reconnect Spotify" prompt the next time you open a Spotify-dependent screen. Tap it and you're back in 5 seconds.</p>
             </div>
         </details>
 
@@ -453,7 +453,7 @@
         <details class="faq">
             <summary>Why is "Library import" only partial on YouTube Music?</summary>
             <div class="answer">
-                <p>YouTube Music's public API doesn't expose your full saved library, so we can't auto-import all the artists you follow there. Instead, EQfluency lets you manually add artists by name (or pull them from your YouTube subscriptions where available), and from there everything else — news, releases, shows, setlists — works the same as the other services.</p>
+                <p>YouTube Music's public API doesn't expose your full saved library, so we can't auto-import all the artists you follow there. Instead, SocialSound lets you manually add artists by name (or pull them from your YouTube subscriptions where available), and from there everything else — news, releases, shows, setlists — works the same as the other services.</p>
             </div>
         </details>
 
@@ -474,9 +474,9 @@
         <h2>Other common questions</h2>
 
         <details class="faq">
-            <summary>Where's my data after the SocialSound → EQfluency rename?</summary>
+            <summary>SocialSound used to be one app — why is it two now?</summary>
             <div class="answer">
-                <p>EQfluency is a fresh app under Impostor Software LLC, so the App Group container starts empty. Re-pin your artists and re-pick your side and you're back. Your Apple Music library is unaffected (it's never stored on our servers).</p>
+                <p>The original EQfluency build shipped Pulse (artist news, releases, shows) and Play (party music games) as one app with a "pick a side" switch. We split them into two App Store listings — <strong>SocialSound Pulse</strong> and <strong>SocialSound Play</strong> — so each app is smaller, faster, and easier to discover for the use case that brought you here. They share the SocialSound brand and the SocialSound Premium subscription unlocks both at once. Your Apple Music library is unaffected (it's never stored on our servers).</p>
             </div>
         </details>
 
@@ -490,21 +490,21 @@
         <details class="faq">
             <summary>I'm not getting concert push notifications.</summary>
             <div class="answer">
-                <p>Check that Settings → EQfluency → Notifications is on at the iOS level, AND that Settings → Concerts inside EQfluency has at least one subscribed artist. Concert pushes fire from a server-side scheduler — there's a 2–3 minute delay between an event posting and your push.</p>
+                <p>Check that Settings → SocialSound → Notifications is on at the iOS level, AND that Settings → Concerts inside SocialSound has at least one subscribed artist. Concert pushes fire from a server-side scheduler — there's a 2–3 minute delay between an event posting and your push.</p>
             </div>
         </details>
 
         <details class="faq">
             <summary>How do I cancel my Premium subscription?</summary>
             <div class="answer">
-                <p>Subscriptions are managed by Apple. Open iOS Settings → Apple ID → Subscriptions → EQfluency → Cancel. Your Premium features stay active until the end of the current billing period.</p>
+                <p>Subscriptions are managed by Apple. Open iOS Settings → Apple ID → Subscriptions → SocialSound → Cancel. Your Premium features stay active until the end of the current billing period.</p>
             </div>
         </details>
 
         <details class="faq">
             <summary>Is the app safe for kids?</summary>
             <div class="answer">
-                <p>EQfluency is rated 17+ because it plays music from your library, which can include explicit content from third-party music services. The app itself contains no user-generated content moderation, no in-app messaging, no adult content, and no purchases beyond the Premium tiers.</p>
+                <p>SocialSound is rated 17+ because it plays music from your library, which can include explicit content from third-party music services. The app itself contains no user-generated content moderation, no in-app messaging, no adult content, and no purchases beyond the Premium tiers.</p>
             </div>
         </details>
 
@@ -512,7 +512,7 @@
         <p>See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Use</a> for full data and usage policies.</p>
 
         <footer>
-            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+            <p>SocialSound · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
         </footer>
     </div>
 </body>

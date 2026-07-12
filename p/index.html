@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Shared Playlist · EQfluency</title>
-  <meta name="description" content="A EQfluency-shared playlist. Recreate it in Apple Music, Spotify, or YouTube Music." />
+  <title>Shared Playlist · SocialSound</title>
+  <meta name="description" content="A SocialSound-shared playlist. Recreate it in Apple Music, Spotify, or YouTube Music." />
 
   <!--
     Universal-Link landing page for /p/<uuid>. Three audiences:
 
-      1. iOS users with EQfluency installed: iOS routes the
+      1. iOS users with SocialSound installed: iOS routes the
          link directly into the app (AASA file in /.well-known/),
          so this HTML never renders. Defensive page only.
 
-      2. iOS users without EQfluency: page tries to deep-link
+      2. iOS users without SocialSound: page tries to deep-link
          into the app and falls back to App Store. Then offers
          the same "Add to <service>" flow as audience 3.
 
       3. Everyone else (Android, desktop, in-iMessage preview):
-         page calls the EQfluency API to fetch the playlist,
+         page calls the SocialSound API to fetch the playlist,
          renders it inline, and lets the visitor authenticate
          with their own Apple Music / Spotify / YouTube Music
          account to recreate the playlist there directly.
@@ -31,7 +31,7 @@
     bounces the user back to /p/<uuid> with a status banner.
 
     Privacy: only loads:
-      - the EQfluency public playlists API
+      - the SocialSound public playlists API
       - Apple's MusicKit JS (when the AM button is tapped)
       - the chosen service's OAuth + write API (after the user
         explicitly clicks the button)
@@ -44,8 +44,8 @@
       --panel: #ffffff;
       --text: #14141a;
       --muted: #5b5b66;
-      --accent: #6750a4;
-      --accent-soft: #ede7f6;
+      --accent: #E040E0;
+      --accent-soft: #fbe6fb;
       --green: #1db954;
       --apple: #fa233b;
       --yt: #ff0000;
@@ -143,6 +143,15 @@
       display: inline-block; margin-top: 6px;
       color: inherit; opacity: 0.85;
     }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .success-btn {
+      flex: 1; min-width: 110px; text-align: center;
+      padding: 11px 12px; border-radius: 10px; border: none;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      background: rgba(127, 127, 127, 0.18); color: inherit; text-decoration: none;
+    }
+    .success-btn.primary { background: var(--accent); color: #fff; }
+    .success-btn:active { transform: translateY(1px); }
 
     .track-list { list-style: none; padding: 0; margin: 0; }
     .track-list li {
@@ -169,14 +178,14 @@
   <div class="wrap">
     <header class="brand">
       <img src="/socialsound-icon.png" alt="" />
-      <div class="name">EQfluency</div>
+      <div class="name">SocialSound</div>
     </header>
 
     <div id="open-app-card" class="card" style="display:none">
       <h1 id="title-pending">Loading playlist…</h1>
-      <p class="meta" id="meta-pending">If you have EQfluency, this will open in the app automatically.</p>
-      <a id="open-app" class="open-app" href="#">Open in EQfluency</a>
-      <a class="install-link" href="https://apps.apple.com/app/socialsound/id-PLACEHOLDER">Don't have it? Get EQfluency on the App Store</a>
+      <p class="meta" id="meta-pending">If you have SocialSound, this will open in the app automatically.</p>
+      <a id="open-app" class="open-app" href="#">Open in SocialSound</a>
+      <a class="install-link" href="https://apps.apple.com/app/id6772408477">Don't have it? Get SocialSound on the App Store</a>
     </div>
 
     <div id="content" class="card">
@@ -237,7 +246,7 @@
         return;
       }
 
-      document.title = `${data.title} · EQfluency`;
+      document.title = `${data.title} · SocialSound`;
       const tracksHTML = (data.tracks || []).map(t => `
         <li>
           ${t.artworkURL ? `<img class="track-art" src="${escapeAttr(t.artworkURL)}" alt="" />` : `<div class="track-art"></div>`}
@@ -300,7 +309,7 @@
         const { token: devToken } = await tokenResp.json();
         await MusicKit.configure({
           developerToken: devToken,
-          app: { name: "EQfluency", build: "web" },
+          app: { name: "SocialSound", build: "web" },
         });
         const music = MusicKit.getInstance();
 
@@ -387,7 +396,7 @@
       const body = {
         attributes: {
           name: title,
-          description: "Shared via EQfluency",
+          description: "Shared via SocialSound",
         },
         relationships: {
           tracks: {
@@ -453,7 +462,7 @@
       const create = await fetch("https://api.spotify.com/v1/me/playlists", {
         method: "POST",
         headers: { "Authorization": `Bearer ${access_token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ name: data.title, description: "Shared via EQfluency", public: false }),
+        body: JSON.stringify({ name: data.title, description: "Shared via SocialSound", public: false }),
       });
       if (!create.ok) throw new Error(`Create playlist HTTP ${create.status}`);
       const playlist = await create.json();
@@ -538,7 +547,7 @@
         method: "POST",
         headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          snippet: { title: data.title, description: "Shared via EQfluency" },
+          snippet: { title: data.title, description: "Shared via SocialSound" },
           status: { privacyStatus: "private" },
         }),
       });
@@ -558,7 +567,9 @@
         if (add.ok) added += 1;
       }
       return {
-        playlistUrl: `https://music.youtube.com/playlist?list=${playlist.id}`,
+        // youtube.com (not music.youtube.com): API-created playlists
+        // reliably show here; YouTube Music often doesn't surface them.
+        playlistUrl: `https://www.youtube.com/playlist?list=${playlist.id}`,
         matched: added,
         total: data.tracks.length,
       };
@@ -700,16 +711,32 @@
       target.style.display = "block";
       target.className = "progress-box success";
       const tail = total && matched < total ? ` (${matched} of ${total} tracks matched)` : "";
-      let trailer = "";
+      let html = `Added to ${escapeHTML(serviceLabel)}!${tail}`;
       if (url) {
-        // Spotify / YouTube Music return real shareable playlist URLs.
-        trailer = ` <a class="open-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">Open playlist →</a>`;
+        // Open / Play / Share the recreated playlist.
+        html += `<div class="success-actions">
+          <a class="success-btn primary" href="${escapeAttr(url)}" target="_blank" rel="noopener">Open in ${escapeHTML(serviceLabel)}</a>
+          <a class="success-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener">▶ Play</a>
+          <button class="success-btn" id="success-share" type="button">Share</button>
+        </div>`;
       } else if (opts && opts.appHint) {
-        // Apple Music library playlists have no reliable web URL —
-        // surface a hint instead of a broken link.
-        trailer = ` <span class="open-hint">${escapeHTML(opts.appHint)}</span>`;
+        // Apple Music library playlists have no reliable web URL — hint.
+        html += ` <span class="open-hint">${escapeHTML(opts.appHint)}</span>`;
       }
-      target.innerHTML = `Added to ${escapeHTML(serviceLabel)}!${tail}` + trailer;
+      target.innerHTML = html;
+      const shareBtn = document.getElementById("success-share");
+      if (shareBtn && url) {
+        shareBtn.addEventListener("click", async () => {
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: serviceLabel + " playlist", url: url });
+            } else {
+              await navigator.clipboard.writeText(url);
+              shareBtn.textContent = "Copied!";
+            }
+          } catch (e) { /* user cancelled */ }
+        });
+      }
     }
 
     function showError(message) {
