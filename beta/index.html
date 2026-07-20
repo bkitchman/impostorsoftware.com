@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Join the TestFlight</title>
+    <meta name="description" content="Join the EQfluency public beta on TestFlight. Per-service testing checklists for Apple Music, Spotify, and YouTube Music testers.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta property="og:title" content="EQfluency Beta — Join the TestFlight">
+    <meta property="og:description" content="Try the next EQfluency build before it ships. Apple Music, Spotify, and YouTube Music checklists for the kind of testing we need from you.">
+    <meta property="og:image" content="/socialsound-icon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #E040E0;
+            --play-accent: #28B4F0;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .lede {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+        .build {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .join {
+            display: block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            text-align: center;
+            padding: 1.1rem 1.5rem;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            transition: transform 0.15s ease;
+        }
+        .join:hover { transform: translateY(-1px); }
+        .join-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+        .tiles {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 560px) {
+            .tiles { grid-template-columns: 1fr 1fr 1fr; }
+        }
+        .tile {
+            background: var(--bg-mid);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .tile:hover {
+            border-color: rgba(115, 51, 230, 0.6);
+            transform: translateY(-1px);
+        }
+        .tile-name {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .tile-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .scope {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .scope p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .scope p:last-child { margin-bottom: 0; }
+        ul { padding-left: 1.25rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">&larr; Back to Impostor Software</a>
+
+        <h1>EQfluency Beta</h1>
+        <p class="build">Current build: 1.7.0 (251) · App Store submission: 251 ships the Apple-required EULA/Privacy links + permission-priming fix to clear the latest rejection · ready to resubmit</p>
+
+        <p class="lede">
+            EQfluency is the music companion that splits in two — <strong style="color: var(--pulse-accent)">Pulse</strong> for artist news, releases, and concerts, and <strong style="color: var(--play-accent)">Play</strong> for music games with friends. We're in the final wave of TestFlight before we submit to the App Store, and we need real users to put it through its paces.
+        </p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">
+            Join the TestFlight →
+        </a>
+        <p class="join-hint">
+            Install the TestFlight app first, then tap the button above.
+        </p>
+
+        <h2>Pick your music service to see what to test</h2>
+        <div class="tiles">
+            <a class="tile" href="/beta/apple-music">
+                <div class="tile-name">Apple Music</div>
+                <div class="tile-sub">Full feature set — every flow.</div>
+            </a>
+            <a class="tile" href="/beta/spotify">
+                <div class="tile-name">Spotify <span style="font-size:0.7em;color:#d9534f;">· Paused</span></div>
+                <div class="tile-sub">Temporarily unavailable — pending Spotify approval.</div>
+            </a>
+            <a class="tile" href="/beta/youtube-music">
+                <div class="tile-name">YouTube Music</div>
+                <div class="tile-sub">Discovery + video playback.</div>
+            </a>
+        </div>
+
+        <h2>What changed in this build (251)</h2>
+        <div class="scope">
+            <p><strong style="color: var(--text-primary)">Twenty-three fixes since 228.</strong></p>
+            <ul style="margin-bottom: 1rem">
+                <li><em>251 — Apple App Review fixes + rejoin-active-game banner.</em> <strong>(a)</strong> Subscription paywall now shows the selected product title + length + price, an auto-renewal disclosure block, and functional Terms of Use (EULA) + Privacy Policy links — required by guideline 3.1.2(a) and missing in the previous submission. <strong>(b)</strong> Permission-priming sheets in the tutorial flow now use "Continue" instead of "Enable [Permission]" as the CTA and no longer offer a "Maybe later" skip path before the system prompt (post-denial recovery flow keeps Open Settings + skip — Apple's guidance is specifically about the pre-prompt priming). <strong>(c)</strong> Beta-tester ask: when a hosted game is mid-round and you've dismissed the guess sheet (accidental swipe, app backgrounded), GamesView now shows a rejoin banner at the top so you can drop right back in without restarting the round.</li>
+                <li><em>250 — Album Cover Reveal is solo-only.</em> Removed the multi-player entry points from every host surface (phone host control panel, TV games hub, Mac host view). Phone Games-tab solo flow remains; SOLO badge on the card title. Game logic + round-end leaderboard strip unchanged.</li>
+                <li><em>249 — Beta-tester feedback batch.</em> Four player-facing improvements: <strong>(1)</strong> Music Video clips now start 8 seconds in — Apple's preview opens with a static title card that was giving the answer away; <strong>(2)</strong> Every guess commit (Bingo square tap, multiple-choice answer, typed artist, Team Quiz buzz) now plays a soft 70ms chime on your phone — in a room of phones you'll naturally hear the "click click click" of everyone playing which adds social pressure / excitement; <strong>(3)</strong> Album Reveal / Music Video / TV Themes / Mystery DJ / Mixtape Trivia round-end views now show gold/silver/bronze rank badges + a "YOU" highlight so you know exactly where you stand; <strong>(4)</strong> Music Bingo gains a new "Winners" picker in the theme lobby — pick Single Winner (first bingo wins, today's behavior) or Top 3 (1st = 3 pts, 2nd = 2 pts, 3rd = 1 pt; round keeps running until 3 players bingo or the song pool runs out).</li>
+                <li><em>248 — Music Bingo fix: filter MusicVideo entries out of song pools.</em> macOS Bingo hosts saw "no theme is returning enough songs" because Apple's curated playlists ("Today's Hits", "Pop Throwbacks", "Rock Anthems"…) mix MusicVideo versions of songs alongside the audio Songs, and our pool builder counted both. Audio-only count was dropping below the 24-song deal threshold. Also: now walks all 10 search candidates instead of just the top one (Apple sometimes ranks a music-video-flavored playlist first), and refreshes existing pool caches so the fix takes effect immediately. iOS / iPadOS / tvOS hosts were less likely to hit this because their storefront returns fewer MVs, but the fix applies everywhere.</li>
+                <li><em>247 — Device-agnostic copy on Play-side host toggle.</em> Replaced iPhone-specific labels with device-agnostic language so the iPad host experience reads correctly. "Host on this iPhone" → "Host on this device", matching changes across the headphones-mode card, Team Quiz blurb, grayed-game tooltip, and connected-peer count. Pure copy change, no behavior delta. Backend: usage tracker now stamps a `platform` field (ios / android / macos / tvos) so the admin dashboard can split installs per platform.</li>
+                <li><em>246 — Founder + family permanent Pro override (internal).</em> Added an `OwnerEntitlement` static comp list of install UUIDs that get permanent .pro tier regardless of StoreKit state. No tester-visible behavior change. Reminder logged to strip the 5-tap dev override reveal once App Store approves the launch build.</li>
+                <li><em>245 — Paywall cleanup + redeem-code button.</em> Dropped "Custom Themes" from Pro benefits (feature not on roadmap). New "Have a code? Redeem it here." button between Subscribe and Restore — opens Apple's offer-code redemption sheet so beta-tester thank-you codes can be applied without leaving the app.</li>
+                <li><em>244 — Musical Hangman registers in Play Stats + concert push cooldown.</em> Hangman was missing from the GameLeaderboard enum entirely, so wins/losses never reached the stats pipeline. Now every Hangman round (win or lose) shows up on the Play → Profile stats card with Wins / Losses / Win %, on the aggregate Leaderboard tab, and in Game History. Backend: concert push notifications now respect a 7-day per-artist cooldown to fix "too many pushes for the same artist" — title also pivoted to "X is on tour · N dates" and the deep link lands on the per-artist Shows page so users can filter by location.</li>
+                <li><em>243 — Play Stats split by Solo / Multiplayer with W / L / Win%.</em> Play → Profile stats card rebuilt with an Overall rail, Solo + Multi rails when applicable, and per-game cards (sorted by most-recently-played) that expand into Solo + Multi sub-rows when both modes have data. Win = top non-zero scorer; Loss = in the scoreboard but not the winner. Storage keys bumped to v2 — old leaderboard data is wiped on first launch of 243 (intentional fresh start).</li>
+                <li><em>242 — Share text auto-appends <code>#ArtistName #EQfluency</code>.</em> Every share path (Feed article, song, album, concert, etc.) now appends a per-artist hashtag plus the app hashtag at the bottom of the body, so posting to Twitter / Threads / Instagram / Bluesky / Mastodon picks them up as searchable tags. Capitalization preserved (Taylor Swift → <code>#TaylorSwift</code>, AC/DC → <code>#ACDC</code>). SMS / email / Copy paths get the same tail.</li>
+                <li><em>241 — Official artist account links on Artist Detail.</em> New "Official accounts" section with direct links to the artist's verified Twitter / Instagram / YouTube / Threads / Vimeo / TikTok pages. Sourced from Wikidata, cached server-side for 30 days. Existing hashtag rows ("See what fans are saying") still appear below.</li>
+                <li><em>240 — Hangman hint reliability + 15s sample cap.</em> First hint no longer renders blank if you tap Get a Hint before iTunes resolves — shows "Looking up hint…" placeholder. Audio sample no longer gets stuck on "Loading…" — added 8s iTunes timeout. Sample now plays 15s (was 30s).</li>
+                <li><em>239 — Hangman hints work without Apple Music.</em> Audio sample + text title hints switched from MusicKit catalog to the public iTunes Search API. Spotify-only and YT-Music-only testers can now use both hints.</li>
+                <li><em>238 — Hangman hint: real titles, not letter counts.</em> Musical Hangman's hint button (after 3 wrong) used to fall back to "X letters, Y words" when no genre metadata was available. Replaced with an Apple Music catalog lookup: hint now reads "One of their songs: <em>Title</em>" or falls back to an album title. (239 swaps the data source to iTunes Search for cross-service compatibility.)</li>
+                <li><em>237 — gray out notification toggles when iOS push is off.</em> Per-artist Shows / Releases / Alerts toggles on Pulse → Artists and Artist Detail visually dim and refuse taps when iOS-level Notifications for EQfluency are off. News stays interactive (Feed filter, not push). Artist Detail surfaces an "Open iOS Settings" shortcut button when push is denied. Auto-refreshes on foreground.</li>
+                <li><em>236 — Musical Hangman: empty-state fix + opt-in hints.</em> Bug fix: without an Apple Music library, the game used to land at "Game Over — It was:" with an empty artist. Now you get a "No artists to guess" empty state. Two new opt-in hint buttons: "Get a Hint" at 3 wrong guesses (text), "Hear Sample" at 4 wrong (plays a 10-second clip from one of the artist's top songs).</li>
+                <li><em>235 — paywall tier toggle.</em> Settings → Premium leads with a Plus / Pro pill picker; below that, exactly 2 plan cards (Monthly / Annual) for the selected tier. Benefits list is tier-aware (Plus shows its 4 features; Pro shows "Everything in Plus +" with Remote Multiplayer + Custom Themes). Annual cards display a SAVE X% badge computed live from prices.</li>
+                <li><em>234 — Premium plans actually load.</em> StoreKit was asking for old `socialsound_*` product IDs from before the LLC rebrand. The 4 ASC records were recreated with `_v2` IDs (Apple permanently tombstones deleted product IDs), and Swift now points at them. Settings → Premium resolves all 4 plans with prices and a 1-week free trial.</li>
+                <li><em>233 — Anonymous Analytics sheet readable.</em> Settings → Pulse → Data &amp; Privacy → "Anonymous Analytics" now renders on a deep purple-tinted dark background with white text. Before 233 the sheet was white-on-white in light mode (closes #56). Premium paywall was already fixed in an earlier build.</li>
+            </ul>
+            <p><strong style="color: var(--text-primary)">Earlier changes still apply:</strong></p>
+            <ul>
+                <li><em>232 — return to last tab on relaunch.</em> Pulse and Play now remember which tab you were on across app launches. Switch to Pulse → Artists, force-quit, and you come back to Artists instead of Feed. (Side itself — Pulse vs Play — was already persistent.) Not yet: nav-stack depth within a tab.</li>
+                <li><em>231 — eager bottom-bar collapse.</em> The Pulse 6-item bottom bar collapses on the first scroll movement (was 8pt of real scroll before). On a light Feed day, the "Show older articles" button at the bottom is finally reachable. Re-expands only when fully back at the top.</li>
+                <li><em>230 — Tracked section wired up.</em> More → My Stuff → Tracked finally tracks. Tap an artist badge on a Feed article, a track inside a release on the Releases tab, or the play (preview) button on a song in your Mixtape, and the item shows up under Tracked. De-duped, dismiss with the × on each row.</li>
+                <li><em>229 — launching no longer kills other apps' music + album track long-press.</em> Starting EQfluency while Apple Music / Spotify / YT Music is playing in another app no longer interrupts that audio. And in Play → Games → Queue Music → Albums, long-pressing a track in an album opens a quick Add to Queue / Play Next / Play Now menu — no confirmation dialog.</li>
+            </ul>
+            <p>Plus everything from 228 still applies (Queue Music Albums tab) and 223–227 (scroll-collapse bar, setlist actions, multiplayer routing fixes, winner celebration, TV Theme Next Round).</p>
+        </div>
+
+        <h2>How to send feedback</h2>
+        <ul>
+            <li>Easiest — in TestFlight, take a screenshot and tap "Send Beta Feedback".</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20beta%20feedback">support@impostorsoftware.com</a> directly.</li>
+            <li>Include your device + iOS version. A 5-second video clip helps a lot if you can.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency is a product of <a href="https://impostorsoftware.com">Impostor Software LLC</a>. By joining the beta you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+        </footer>
+    </div>
+</body>
+</html>

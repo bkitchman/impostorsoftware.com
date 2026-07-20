@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shared Playlist · SocialSound</title>
+  <meta name="description" content="A SocialSound-shared playlist. Recreate it in Apple Music, Spotify, or YouTube Music." />
+
+  <!--
+    Universal-Link landing page for /p/<uuid>. Three audiences:
+
+      1. iOS users with SocialSound installed: iOS routes the
+         link directly into the app (AASA file in /.well-known/),
+         so this HTML never renders. Defensive page only.
+
+      2. iOS users without SocialSound: page tries to deep-link
+         into the app and falls back to App Store. Then offers
+         the same "Add to <service>" flow as audience 3.
+
+      3. Everyone else (Android, desktop, in-iMessage preview):
+         page calls the SocialSound API to fetch the playlist,
+         renders it inline, and lets the visitor authenticate
+         with their own Apple Music / Spotify / YouTube Music
+         account to recreate the playlist there directly.
+
+    OAuth callback also lives at this URL (path
+    `/p/oauth-callback` rewritten to `/p/index.html` by the
+    CloudFront Function in `cloudfront-function-rewrite.js`).
+    The callback handler reads the auth code + the staged state
+    out of sessionStorage, completes the create flow, and
+    bounces the user back to /p/<uuid> with a status banner.
+
+    Privacy: only loads:
+      - the SocialSound public playlists API
+      - Apple's MusicKit JS (when the AM button is tapped)
+      - the chosen service's OAuth + write API (after the user
+        explicitly clicks the button)
+    No tracking, no analytics, no fonts/CDN beacons.
+  -->
+
+  <style>
+    :root {
+      --bg: #f6f6f8;
+      --panel: #ffffff;
+      --text: #14141a;
+      --muted: #5b5b66;
+      --accent: #E040E0;
+      --accent-soft: #fbe6fb;
+      --green: #1db954;
+      --apple: #fa233b;
+      --yt: #ff0000;
+      --error: #c0392b;
+      --success: #1a7d3b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e12;
+        --panel: #1a1a22;
+        --text: #f4f4f7;
+        --muted: #9a9aa6;
+        --accent-soft: #281e3a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+
+    header.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    header.brand img { width: 32px; height: 32px; border-radius: 8px; }
+    header.brand .name { font-weight: 700; font-size: 20px; }
+
+    .card {
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+
+    h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.5px; }
+    .meta { color: var(--muted); font-size: 14px; }
+
+    .open-app {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 12px;
+    }
+    .install-link {
+      display: block; margin-top: 8px;
+      color: var(--muted); font-size: 13px; text-decoration: none;
+    }
+    .install-link:hover { text-decoration: underline; }
+
+    .add-buttons {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 16px;
+    }
+    .add-buttons button {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.05s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .add-buttons button:hover:not(:disabled) { opacity: 0.92; }
+    .add-buttons button:active:not(:disabled) { transform: translateY(1px); }
+    .add-buttons button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-apple   { background: #000000; }
+    .btn-spotify { background: var(--green); }
+    .btn-yt      { background: var(--yt); }
+
+    .progress-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .progress-box.error  { background: rgba(192, 57, 43, 0.10); color: var(--error); }
+    .progress-box.success { background: rgba(26, 125, 59, 0.10); color: var(--success); }
+    .progress-box .open-link {
+      display: inline-block; margin-top: 8px;
+      color: inherit; font-weight: 700; text-decoration: underline;
+    }
+    .progress-box .open-hint {
+      display: inline-block; margin-top: 6px;
+      color: inherit; opacity: 0.85;
+    }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .success-btn {
+      flex: 1; min-width: 110px; text-align: center;
+      padding: 11px 12px; border-radius: 10px; border: none;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      background: rgba(127, 127, 127, 0.18); color: inherit; text-decoration: none;
+    }
+    .success-btn.primary { background: var(--accent); color: #fff; }
+    .success-btn:active { transform: translateY(1px); }
+
+    .track-list { list-style: none; padding: 0; margin: 0; }
+    .track-list li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.15);
+    }
+    .track-list li:last-child { border-bottom: none; }
+    .track-art {
+      width: 44px; height: 44px;
+      border-radius: 6px;
+      background: rgba(127,127,127,0.15);
+      flex-shrink: 0; object-fit: cover;
+    }
+    .track-info { flex: 1; min-width: 0; }
+    .track-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .track-artist { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .loading { color: var(--muted); text-align: center; padding: 24px; }
+    .error { color: var(--error); padding: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <img src="/socialsound-icon.png" alt="" />
+      <div class="name">SocialSound</div>
+    </header>
+
+    <div id="open-app-card" class="card" style="display:none">
+      <h1 id="title-pending">Loading playlist…</h1>
+      <p class="meta" id="meta-pending">If you have SocialSound, this will open in the app automatically.</p>
+      <a id="open-app" class="open-app" href="#">Open in SocialSound</a>
+      <a class="install-link" href="https://apps.apple.com/app/id6772408477">Don't have it? Get SocialSound on the App Store</a>
+    </div>
+
+    <div id="content" class="card">
+      <div class="loading" id="loading-row">Loading playlist…</div>
+    </div>
+  </div>
+
+  <script>
+    // ── Config ───────────────────────────────────────────────
+    const API_BASE = "https://1znwof76vb.execute-api.us-east-1.amazonaws.com/prod";
+    const SPOTIFY_CLIENT_ID = "016019d2da2c4d2f892089f320716a90";
+    // Web OAuth Client ID for Google — minted 2026-04-29 in the
+    // same Cloud project as the iOS one. Different ID because
+    // Google requires per-platform clients. The redirect URI
+    // `https://impostorsoftware.com/p/oauth-callback` is registered
+    // on this client; if you change that URL update it here AND
+    // in the Google Cloud Console.
+    const GOOGLE_WEB_CLIENT_ID = "227504448933-070qmamn20486fiuinvqgu9276f28hhr.apps.googleusercontent.com";
+    const OAUTH_CALLBACK_URL = "https://impostorsoftware.com/p/oauth-callback";
+
+    // ── Mode detection ───────────────────────────────────────
+    const segments = window.location.pathname.split("/").filter(Boolean);
+    const lastSeg = segments[segments.length - 1] || "";
+    const IS_OAUTH_CALLBACK = lastSeg === "oauth-callback";
+    const IS_MOBILE_WEB = /iPhone|iPod|iPad/i.test(navigator.userAgent);
+
+    // ── Page entry ───────────────────────────────────────────
+    if (IS_OAUTH_CALLBACK) {
+      runOAuthCallback();
+    } else if (lastSeg) {
+      const uuid = lastSeg;
+      if (IS_MOBILE_WEB) {
+        document.getElementById("open-app-card").style.display = "block";
+        document.getElementById("open-app").href = window.location.href;
+      }
+      loadPlaylist(uuid);
+    } else {
+      showError("No playlist id in the URL.");
+    }
+
+    // ── Playlist preview ─────────────────────────────────────
+    async function loadPlaylist(uuid) {
+      const content = document.getElementById("content");
+      let data;
+      try {
+        const resp = await fetch(`${API_BASE}/playlists/${uuid}`);
+        if (resp.status === 410) {
+          showError("This playlist link has expired. Ask the sender for a new one.");
+          return;
+        }
+        if (!resp.ok) {
+          showError(`Couldn't load this playlist (HTTP ${resp.status}).`);
+          return;
+        }
+        data = await resp.json();
+      } catch (err) {
+        showError("Couldn't load this playlist: " + err.message);
+        return;
+      }
+
+      document.title = `${data.title} · SocialSound`;
+      const tracksHTML = (data.tracks || []).map(t => `
+        <li>
+          ${t.artworkURL ? `<img class="track-art" src="${escapeAttr(t.artworkURL)}" alt="" />` : `<div class="track-art"></div>`}
+          <div class="track-info">
+            <div class="track-title">${escapeHTML(t.title)}</div>
+            <div class="track-artist">${escapeHTML(t.artist)}</div>
+          </div>
+        </li>
+      `).join("");
+
+      content.innerHTML = `
+        <h1>${escapeHTML(data.title)}</h1>
+        <p class="meta">${(data.tracks || []).length} tracks · shared from ${escapeHTML(serviceName(data.originService))}</p>
+        <div class="add-buttons">
+          <button class="btn-apple" id="btn-apple">Add to Apple Music</button>
+          <button class="btn-spotify" id="btn-spotify">Add to Spotify</button>
+          <button class="btn-yt" id="btn-yt">Add to YouTube Music</button>
+        </div>
+        <div id="progress" style="display:none"></div>
+        <ul class="track-list" style="margin-top:24px">${tracksHTML}</ul>
+      `;
+
+      // Mobile open-app card update
+      const titlePending = document.getElementById("title-pending");
+      if (titlePending) titlePending.textContent = data.title;
+      const metaPending = document.getElementById("meta-pending");
+      if (metaPending) metaPending.textContent = `${(data.tracks || []).length} tracks · ${serviceName(data.originService)}`;
+
+      document.getElementById("btn-apple").addEventListener("click", () => addToAppleMusic(uuid, data));
+      document.getElementById("btn-spotify").addEventListener("click", () => beginSpotifyOAuth(uuid));
+      document.getElementById("btn-yt").addEventListener("click", () => beginGoogleOAuth(uuid));
+
+      // If we just came back from a successful OAuth flow,
+      // surface the result.
+      const params = new URLSearchParams(window.location.search);
+      const statusVal = params.get("status");
+      if (statusVal) {
+        const service = params.get("service") || "";
+        if (statusVal === "success") {
+          const url = params.get("playlistUrl") || "";
+          showSuccess(serviceName(service), url, parseInt(params.get("matched") || "0"), data.tracks.length);
+        } else if (statusVal === "error") {
+          showError(`Couldn't add to ${serviceName(service)}: ${params.get("message") || "unknown error"}`);
+        }
+        // Clean URL so a refresh doesn't repeat the banner.
+        history.replaceState({}, "", window.location.pathname);
+      }
+    }
+
+    // ── Apple Music (MusicKit JS, in-page popup auth) ────────
+    async function addToAppleMusic(uuid, data) {
+      const btn = document.getElementById("btn-apple");
+      btn.disabled = true;
+      progressNote("Loading Apple Music…");
+
+      try {
+        await loadMusicKit();
+        const tokenResp = await fetch(`${API_BASE}/apple-music-token`);
+        if (!tokenResp.ok) throw new Error("Couldn't fetch Apple Music token");
+        const { token: devToken } = await tokenResp.json();
+        await MusicKit.configure({
+          developerToken: devToken,
+          app: { name: "SocialSound", build: "web" },
+        });
+        const music = MusicKit.getInstance();
+
+        progressNote("Sign in to Apple Music…");
+        const userToken = await music.authorize();
+        if (!userToken) throw new Error("Sign-in cancelled.");
+
+        progressNote(`Finding ${data.tracks.length} tracks in Apple Music catalog…`);
+        const songIds = await resolveAppleMusicSongIds(data.tracks, devToken, userToken, music);
+        if (songIds.length === 0) throw new Error("Couldn't find any of these tracks on Apple Music.");
+
+        progressNote(`Creating playlist with ${songIds.length} of ${data.tracks.length} tracks…`);
+        await createAppleMusicPlaylist(devToken, userToken, data.title, songIds);
+        // Apple Music library playlists don't have a public deep-link
+        // URL that opens reliably across browsers — passing one to
+        // showSuccess just gave us a broken "Open playlist" link.
+        // Tell the user where to find it instead.
+        showSuccess("Apple Music", null, songIds.length, data.tracks.length, {
+          appHint: "Open the Apple Music app — your new playlist is in Library → Recently Added.",
+        });
+      } catch (err) {
+        showError("Apple Music: " + (err.message || String(err)));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function loadMusicKit() {
+      if (window.MusicKit) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://js-cdn.music.apple.com/musickit/v3/musickit.js";
+        script.async = true;
+        script.onload = () => {
+          // MusicKit dispatches `musickitloaded` when ready.
+          if (window.MusicKit) resolve();
+          else document.addEventListener("musickitloaded", resolve, { once: true });
+        };
+        script.onerror = () => reject(new Error("Failed to load MusicKit JS."));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function resolveAppleMusicSongIds(tracks, devToken, userToken, music) {
+      const out = [];
+      // Tracks where the source URL already points at Apple Music
+      // can short-circuit: pull the song id straight out of the
+      // `?i=<id>` query param. Other tracks (Spotify/YouTube
+      // sourced) get a catalog search, parallelized at width 5
+      // to balance throughput against Apple's rate limits.
+      const needSearch = [];
+      for (const t of tracks) {
+        const id = parseAppleMusicSongId(t.srcURL);
+        if (id) out.push(id);
+        else needSearch.push(t);
+      }
+      const fanned = await boundedFanOut(needSearch, 5, async (t) => {
+        try {
+          const term = `${t.title} ${t.artist}`.trim();
+          const url = `https://api.music.apple.com/v1/catalog/us/search?term=${encodeURIComponent(term)}&types=songs&limit=1`;
+          const resp = await fetch(url, {
+            headers: { "Authorization": `Bearer ${devToken}`, "Music-User-Token": userToken },
+          });
+          if (!resp.ok) return null;
+          const json = await resp.json();
+          return json?.results?.songs?.data?.[0]?.id || null;
+        } catch { return null; }
+      });
+      for (const id of fanned) if (id) out.push(id);
+      return out;
+    }
+
+    function parseAppleMusicSongId(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        if (!/music\.apple\.com$/i.test(u.hostname)) return null;
+        const i = u.searchParams.get("i");
+        return i && /^\d+$/.test(i) ? i : null;
+      } catch { return null; }
+    }
+
+    async function createAppleMusicPlaylist(devToken, userToken, title, songIds) {
+      const body = {
+        attributes: {
+          name: title,
+          description: "Shared via SocialSound",
+        },
+        relationships: {
+          tracks: {
+            data: songIds.map(id => ({ id, type: "songs" })),
+          },
+        },
+      };
+      const resp = await fetch("https://api.music.apple.com/v1/me/library/playlists", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${devToken}`,
+          "Music-User-Token": userToken,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      if (!resp.ok) {
+        const text = await resp.text();
+        throw new Error(`Create failed: HTTP ${resp.status}. ${text.slice(0, 160)}`);
+      }
+      const json = await resp.json();
+      return json?.data?.[0] || {};
+    }
+
+    // ── Spotify (PKCE OAuth full-page redirect) ──────────────
+    async function beginSpotifyOAuth(uuid) {
+      const verifier = randomString(64);
+      const challenge = await pkceChallenge(verifier);
+      const state = randomString(24);
+      sessionStorage.setItem("oauth_state", JSON.stringify({
+        service: "spotify", uuid, verifier, state,
+      }));
+      const url = new URL("https://accounts.spotify.com/authorize");
+      url.searchParams.set("client_id", SPOTIFY_CLIENT_ID);
+      url.searchParams.set("response_type", "code");
+      url.searchParams.set("redirect_uri", OAUTH_CALLBACK_URL);
+      url.searchParams.set("code_challenge_method", "S256");
+      url.searchParams.set("code_challenge", challenge);
+      url.searchParams.set("state", state);
+      url.searchParams.set("scope", "playlist-modify-private playlist-modify-public");
+      window.location.href = url.toString();
+    }
+
+    async function completeSpotify(staged, code) {
+      const params = new URLSearchParams();
+      params.set("client_id", SPOTIFY_CLIENT_ID);
+      params.set("grant_type", "authorization_code");
+      params.set("code", code);
+      params.set("redirect_uri", OAUTH_CALLBACK_URL);
+      params.set("code_verifier", staged.verifier);
+
+      const tokenResp = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
+      if (!tokenResp.ok) throw new Error(`Spotify token exchange HTTP ${tokenResp.status}`);
+      const { access_token } = await tokenResp.json();
+
+      const data = await fetchPlaylist(staged.uuid);
+      const uris = await resolveSpotifyTrackURIs(data.tracks, access_token);
+
+      const create = await fetch("https://api.spotify.com/v1/me/playlists", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${access_token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.title, description: "Shared via SocialSound", public: false }),
+      });
+      if (!create.ok) throw new Error(`Create playlist HTTP ${create.status}`);
+      const playlist = await create.json();
+
+      // Add tracks in 100-uri batches.
+      for (let i = 0; i < uris.length; i += 100) {
+        const chunk = uris.slice(i, i + 100);
+        const add = await fetch(`https://api.spotify.com/v1/playlists/${playlist.id}/items`, {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${access_token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ uris: chunk }),
+        });
+        if (!add.ok) throw new Error(`Add tracks HTTP ${add.status}`);
+      }
+      return {
+        playlistUrl: playlist.external_urls?.spotify || "https://open.spotify.com/",
+        matched: uris.length,
+        total: data.tracks.length,
+      };
+    }
+
+    async function resolveSpotifyTrackURIs(tracks, accessToken) {
+      const out = [];
+      const needSearch = [];
+      for (const t of tracks) {
+        const uri = parseSpotifyTrackURI(t.srcURL);
+        if (uri) out.push(uri);
+        else needSearch.push(t);
+      }
+      const fanned = await boundedFanOut(needSearch, 5, async (t) => {
+        try {
+          const cleanedTitle = t.title.replace(/\s*\(.*?\)\s*/g, "").trim();
+          const term = `track:"${cleanedTitle}" artist:"${t.artist}"`;
+          const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(term)}&type=track&limit=1`;
+          const resp = await fetch(url, { headers: { "Authorization": `Bearer ${accessToken}` } });
+          if (!resp.ok) return null;
+          const json = await resp.json();
+          return json?.tracks?.items?.[0]?.uri || null;
+        } catch { return null; }
+      });
+      for (const uri of fanned) if (uri) out.push(uri);
+      return out;
+    }
+
+    function parseSpotifyTrackURI(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        if (!/open\.spotify\.com$/i.test(u.hostname)) return null;
+        const m = u.pathname.match(/^\/track\/([A-Za-z0-9]+)/);
+        return m ? `spotify:track:${m[1]}` : null;
+      } catch { return null; }
+    }
+
+    // ── YouTube Music (Google OAuth + Data API) ──────────────
+    async function beginGoogleOAuth(uuid) {
+      if (!GOOGLE_WEB_CLIENT_ID) {
+        showError("YouTube Music recreate isn't configured yet — falling back to a search link.");
+        const data = await fetchPlaylist(uuid);
+        window.open(`https://music.youtube.com/search?q=${encodeURIComponent(data.title)}`, "_blank");
+        return;
+      }
+      const state = randomString(24);
+      sessionStorage.setItem("oauth_state", JSON.stringify({
+        service: "youtube_music", uuid, state,
+      }));
+      const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+      url.searchParams.set("client_id", GOOGLE_WEB_CLIENT_ID);
+      url.searchParams.set("response_type", "token");
+      url.searchParams.set("redirect_uri", OAUTH_CALLBACK_URL);
+      url.searchParams.set("scope", "https://www.googleapis.com/auth/youtube");
+      url.searchParams.set("state", state);
+      url.searchParams.set("include_granted_scopes", "true");
+      window.location.href = url.toString();
+    }
+
+    async function completeYouTube(staged, accessToken) {
+      const data = await fetchPlaylist(staged.uuid);
+      const videoIds = await resolveYouTubeVideoIds(data.tracks, accessToken);
+
+      const create = await fetch("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          snippet: { title: data.title, description: "Shared via SocialSound" },
+          status: { privacyStatus: "private" },
+        }),
+      });
+      if (!create.ok) throw new Error(`Create playlist HTTP ${create.status}`);
+      const playlist = await create.json();
+
+      // YouTube Data API can't bulk-insert items; one POST per video.
+      let added = 0;
+      for (const videoId of videoIds) {
+        const add = await fetch("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            snippet: { playlistId: playlist.id, resourceId: { kind: "youtube#video", videoId } },
+          }),
+        });
+        if (add.ok) added += 1;
+      }
+      return {
+        // youtube.com (not music.youtube.com): API-created playlists
+        // reliably show here; YouTube Music often doesn't surface them.
+        playlistUrl: `https://www.youtube.com/playlist?list=${playlist.id}`,
+        matched: added,
+        total: data.tracks.length,
+      };
+    }
+
+    async function resolveYouTubeVideoIds(tracks, accessToken) {
+      const out = [];
+      const needSearch = [];
+      for (const t of tracks) {
+        const id = parseYouTubeVideoId(t.srcURL);
+        if (id) out.push(id);
+        else needSearch.push(t);
+      }
+      const fanned = await boundedFanOut(needSearch, 3, async (t) => {
+        try {
+          const term = `${t.title} ${t.artist}`.trim();
+          const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=1&q=${encodeURIComponent(term)}`;
+          const resp = await fetch(url, { headers: { "Authorization": `Bearer ${accessToken}` } });
+          if (!resp.ok) return null;
+          const json = await resp.json();
+          return json?.items?.[0]?.id?.videoId || null;
+        } catch { return null; }
+      });
+      for (const id of fanned) if (id) out.push(id);
+      return out;
+    }
+
+    function parseYouTubeVideoId(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        if (!/(?:^|\.)(youtube\.com|music\.youtube\.com|youtu\.be)$/i.test(u.hostname)) return null;
+        if (u.hostname.includes("youtu.be")) {
+          const id = u.pathname.slice(1);
+          return /^[\w-]{6,}$/.test(id) ? id : null;
+        }
+        const v = u.searchParams.get("v");
+        return v && /^[\w-]{6,}$/.test(v) ? v : null;
+      } catch { return null; }
+    }
+
+    // ── OAuth callback dispatcher ────────────────────────────
+    async function runOAuthCallback() {
+      // Spotify uses code (Authorization Code + PKCE), Google uses
+      // implicit (token in fragment). Detect and dispatch.
+      const search = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const code = search.get("code");
+      const tokenInHash = hash.get("access_token");
+      const stateFromQuery = search.get("state") || hash.get("state");
+
+      const stagedRaw = sessionStorage.getItem("oauth_state");
+      if (!stagedRaw) {
+        bounceWithError("oauth", "No staged OAuth state. Try the link again.");
+        return;
+      }
+      const staged = JSON.parse(stagedRaw);
+      sessionStorage.removeItem("oauth_state");
+
+      if (!stateFromQuery || stateFromQuery !== staged.state) {
+        bounceWithError(staged.service, "State mismatch. Try again.");
+        return;
+      }
+
+      try {
+        if (staged.service === "spotify") {
+          if (!code) throw new Error("Spotify didn't return an auth code.");
+          const result = await completeSpotify(staged, code);
+          bounceWithSuccess(staged, result);
+        } else if (staged.service === "youtube_music") {
+          if (!tokenInHash) throw new Error("Google didn't return an access token.");
+          const result = await completeYouTube(staged, tokenInHash);
+          bounceWithSuccess(staged, result);
+        } else {
+          throw new Error(`Unknown service: ${staged.service}`);
+        }
+      } catch (err) {
+        bounceWithError(staged.service, err.message || String(err));
+      }
+    }
+
+    function bounceWithSuccess(staged, result) {
+      const params = new URLSearchParams();
+      params.set("status", "success");
+      params.set("service", staged.service);
+      params.set("playlistUrl", result.playlistUrl || "");
+      params.set("matched", String(result.matched || 0));
+      window.location.replace(`/p/${staged.uuid}?${params.toString()}`);
+    }
+
+    function bounceWithError(service, message) {
+      const params = new URLSearchParams();
+      params.set("status", "error");
+      params.set("service", service);
+      params.set("message", message);
+      // If we don't know the uuid (shouldn't happen), bounce home.
+      const stagedRaw = sessionStorage.getItem("oauth_state");
+      const staged = stagedRaw ? JSON.parse(stagedRaw) : null;
+      const uuid = staged?.uuid || "";
+      if (uuid) {
+        window.location.replace(`/p/${uuid}?${params.toString()}`);
+      } else {
+        document.body.innerHTML = `<div class="wrap"><div class="card"><div class="error">${escapeHTML(message)}</div></div></div>`;
+      }
+    }
+
+    // ── Helpers ──────────────────────────────────────────────
+
+    async function fetchPlaylist(uuid) {
+      const resp = await fetch(`${API_BASE}/playlists/${uuid}`);
+      if (!resp.ok) throw new Error(`Couldn't load playlist (HTTP ${resp.status})`);
+      return await resp.json();
+    }
+
+    /// Runs `worker(item)` over `items` with at most `parallelism`
+    /// concurrent calls. Preserves input order in the returned
+    /// array. Used to keep search fan-out under each provider's
+    /// rate limit.
+    async function boundedFanOut(items, parallelism, worker) {
+      const results = new Array(items.length);
+      let cursor = 0;
+      async function pump() {
+        while (true) {
+          const i = cursor++;
+          if (i >= items.length) return;
+          results[i] = await worker(items[i]);
+        }
+      }
+      const runners = [];
+      for (let i = 0; i < Math.min(parallelism, items.length); i += 1) {
+        runners.push(pump());
+      }
+      await Promise.all(runners);
+      return results;
+    }
+
+    function showSuccess(serviceLabel, url, matched, total, opts) {
+      const target = document.getElementById("progress");
+      target.style.display = "block";
+      target.className = "progress-box success";
+      const tail = total && matched < total ? ` (${matched} of ${total} tracks matched)` : "";
+      let html = `Added to ${escapeHTML(serviceLabel)}!${tail}`;
+      if (url) {
+        // Open / Play / Share the recreated playlist.
+        html += `<div class="success-actions">
+          <a class="success-btn primary" href="${escapeAttr(url)}" target="_blank" rel="noopener">Open in ${escapeHTML(serviceLabel)}</a>
+          <a class="success-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener">▶ Play</a>
+          <button class="success-btn" id="success-share" type="button">Share</button>
+        </div>`;
+      } else if (opts && opts.appHint) {
+        // Apple Music library playlists have no reliable web URL — hint.
+        html += ` <span class="open-hint">${escapeHTML(opts.appHint)}</span>`;
+      }
+      target.innerHTML = html;
+      const shareBtn = document.getElementById("success-share");
+      if (shareBtn && url) {
+        shareBtn.addEventListener("click", async () => {
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: serviceLabel + " playlist", url: url });
+            } else {
+              await navigator.clipboard.writeText(url);
+              shareBtn.textContent = "Copied!";
+            }
+          } catch (e) { /* user cancelled */ }
+        });
+      }
+    }
+
+    function showError(message) {
+      const target = document.getElementById("progress") || document.getElementById("content");
+      target.style.display = "block";
+      if (target.id === "progress") {
+        target.className = "progress-box error";
+        target.textContent = message;
+      } else {
+        target.innerHTML = `<div class="error">${escapeHTML(message)}</div>`;
+      }
+    }
+
+    function progressNote(message) {
+      const target = document.getElementById("progress");
+      target.style.display = "block";
+      target.className = "progress-box";
+      target.textContent = message;
+    }
+
+    function serviceName(s) {
+      return ({
+        apple_music: "Apple Music",
+        spotify: "Spotify",
+        youtube_music: "YouTube Music",
+      })[s] || s;
+    }
+
+    function escapeHTML(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(s) {
+      return escapeHTML(s).replace(/"/g, "&quot;");
+    }
+
+    // PKCE helpers — Spotify wants S256 challenge derived from a
+    // 43–128 char URL-safe random verifier.
+    function randomString(length) {
+      const arr = new Uint8Array(length);
+      crypto.getRandomValues(arr);
+      const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+      let out = "";
+      for (let i = 0; i < length; i += 1) out += charset[arr[i] % charset.length];
+      return out;
+    }
+    async function pkceChallenge(verifier) {
+      const data = new TextEncoder().encode(verifier);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      let b64 = btoa(String.fromCharCode(...new Uint8Array(digest)));
+      return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+  </script>
+</body>
+</html>

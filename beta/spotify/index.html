@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Spotify testers</title>
+    <meta name="description" content="What to test in EQfluency build 246 if Spotify is your primary music service.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #E040E0;
+            --play-accent: #28B4F0;
+            --service-accent: #1DB954;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(29, 185, 84, 0.15);
+            color: var(--service-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.6rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        .join {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .build-card {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .build-card p:last-child { margin-bottom: 0; }
+        .limit {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--text-muted);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        .premium {
+            background: rgba(29, 185, 84, 0.08);
+            border-left: 3px solid var(--service-accent);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
+
+        <h1>Spotify testers</h1>
+        <span class="badge">Temporarily paused · Pending Spotify approval</span>
+
+        <div style="border:1px solid #d9534f;background:rgba(217,83,79,0.12);border-radius:12px;padding:1rem 1.25rem;margin:1.25rem 0;">
+            <p style="margin:0;color:var(--text-primary);font-weight:600;">Spotify is temporarily unavailable.</p>
+            <p style="margin:0.5rem 0 0;">Spotify's Web API only allows a small, manually-approved set of testers until they review our request for expanded access — which they won't do until the app reaches 250k monthly active users. So the Spotify toggle is grayed out as <em>"Pending Spotify approval"</em> in the current build, and there's no public Spotify connection until they approve us.</p>
+            <p style="margin:0.5rem 0 0;">In the meantime, connect <strong>Apple Music</strong> or <strong>YouTube Music</strong> instead — your library, news, shows, setlists, games, and everything built on it work exactly the same. Cross-platform link sharing still produces Spotify links too. We'll flip Spotify back on the moment Spotify approves the quota.</p>
+        </div>
+
+        <p style="opacity:0.7;">The notes below describe the Spotify integration as it will work once it's re-enabled — kept for reference.</p>
+
+        <p>Spotify works on EQfluency via the official iOS SDK — the Spotify app does the actual playback in the background while EQfluency drives it. A few flows are Spotify-Premium-gated (Spotify's API restriction, not ours). Help us verify the Premium gates surface cleanly instead of failing silently.</p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 246 (paywall cleanup + redeem-code button)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Cross-service change — paywall lives in Settings regardless of music service.</strong></p>
+            <ul>
+                <li>Settings → Premium → Pro pill. Pro benefits list now shows only "Remote Multiplayer" as the Plus-additive perk (the previous "Custom Themes" row was removed).</li>
+                <li>New "Have a code? Redeem it here." button on the same paywall — Apple offer-code redemption sheet.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 244 (Musical Hangman registers in Play Stats + concert push cooldown)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Cross-service fixes — both work regardless of which music service you have connected.</strong></p>
+            <ul>
+                <li>Play → Games → Musical Hangman → finish a round → Play → Profile shows Musical Hangman card with 1W or 1L. Overall + Solo rails update to match.</li>
+                <li>Concert push cooldown (7d per artist) — applied server-side, no app change required. If you have artist subscriptions, tour announcements should no longer multi-push you over a few days.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 243 (Play Stats split by Solo / Multiplayer with W/L/Win%)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Cross-service feature — the Play stats surface is the same regardless of which music service you have connected.</strong></p>
+            <ul>
+                <li>Storage was wiped: the aggregate Leaderboard reads "No wins yet" on first launch of 243. Profile stats card reads "No sessions yet" until you finish a game.</li>
+                <li>Finish a solo round (any game) → Profile stats card shows Overall + Solo rails with matching W/L/% and a per-game card under "By Game" with no sub-rows.</li>
+                <li>Pair another device and run a multi session → Profile gains a Multiplayer rail; the per-game card for that game expands with Solo + Multi sub-rows.</li>
+                <li>Reset leaderboard → Profile stats drops back to "No sessions yet".</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 242 (Share text auto-appends #ArtistName #EQfluency)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Every share path now appends an artist hashtag + app hashtag tail. Cross-service feature — works the same regardless of which music service you have connected.</strong></p>
+            <ul>
+                <li>Pulse → Feed → share an article via any social row chip. The body should end with a blank line, then <code>#ArtistName #EQfluency</code>. Capitalization preserved (Taylor Swift → <code>#TaylorSwift</code>).</li>
+                <li>SMS / email / Copy paths from the same share sheet should carry the same hashtag tail.</li>
+                <li>Share a Spotify-resolved song or album from Now Playing → tail reads <code>#ArtistName #EQfluency</code>.</li>
+                <li>Concert share, playlist share, game-result share: all carry at least <code>#EQfluency</code>; artist-aware ones also include <code>#Artist</code>.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 241 (Official artist accounts on Artist Detail)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Drill into any well-known artist.</strong></p>
+            <ul>
+                <li>New "Official accounts" section above hashtag rows with direct links to artist's verified Twitter, Instagram, YouTube, Threads, Vimeo, TikTok.</li>
+                <li>Cross-service: this section works the same regardless of which music service you have connected — Wikidata sourcing isn't tied to Apple Music / Spotify / YT Music.</li>
+                <li>Obscure artist (no Wikidata page) → only hashtag rows appear, header reads "Social".</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 240 (Hangman hint reliability + 15s sample cap)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Direct relevance for Spotify-only testers — 239 likely showed both bugs.</strong></p>
+            <ul>
+                <li><em>Get a Hint</em> now shows "Looking up hint…" briefly while iTunes resolves the song/album title instead of going blank.</li>
+                <li><em>Hear Sample</em> no longer gets stuck on "Loading…" — 8-second iTunes timeout means the button always lands on a defined state (Playing or No Sample Found).</li>
+                <li>Sample now plays exactly 15s (was previously the full ~30s).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 239 (Hangman hints work without Apple Music)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Direct relevance for Spotify-only testers.</strong></p>
+            <ul>
+                <li>"Hear Sample" hint previously always ended at "No Sample Found" for you because the MusicKit fetch needed Apple Music auth. Switched to the public iTunes Search API — should play a real 30s preview now regardless of which service you have connected.</li>
+                <li>"Get a Hint" text fallback uses the same iTunes source for song/album titles.</li>
+                <li>Genre hint still comes first when artist metadata is available locally.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 238 (Hangman hint: real titles, not letter counts)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Games → Musical Hangman.</strong></p>
+            <ul>
+                <li>Hint button (after 3 wrong) now surfaces one of the artist's top song or album titles instead of the unhelpful "X letters, Y words" fallback.</li>
+                <li>Genre still comes first when available; song → album → "(no hint)" is the new fallback chain.</li>
+                <li>Hangman uses Apple Music catalog search regardless of your service for in-app data — no Spotify dependency here.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 237 (gray out notification toggles when iOS push is off)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Flip iOS Settings → Notifications → EQfluency between OFF and ON.</strong></p>
+            <ul>
+                <li>OFF: per-artist Shows / Releases / Alerts icons gray out + refuse taps on the Artists list and inside Artist Detail. News stays interactive (it's a Feed filter, not push).</li>
+                <li>Artist Detail footer changes to an explainer with an "Open iOS Settings" button.</li>
+                <li>ON: no regression — everything works as before.</li>
+                <li>Toggling iOS Settings without relaunch should update the gray-out state on next foreground.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 236 (Hangman: empty-state fix + opt-in hints)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Three Musical Hangman changes.</strong></p>
+            <ul>
+                <li><em>Bug fix</em>: with no Apple Music library, Musical Hangman used to drop into a broken game (empty word, every tap = wrong, "Game Over — It was:"). Now you get a "No artists to guess" empty state. Spotify-only testers: this is the path that affected you.</li>
+                <li><em>Get a Hint</em> after 3 wrong (was 2). Genre/letter-count revealed.</li>
+                <li><em>Hear Sample</em> after 4 wrong. 10-second clip of one of the artist's top songs via Apple Music preview — independent of your Spotify connection.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 235 (paywall tier toggle)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Premium — paywall now leads with a tier picker.</strong></p>
+            <ul>
+                <li>Top: Plus / Pro pill toggle. Plus shows 4 benefits + 2 plan cards ($2.99/mo, $19.99/yr). Pro shows "Everything in Plus +" with Remote Multiplayer + Custom Themes, plus 2 plan cards ($5.99/mo, $44.99/yr).</li>
+                <li>Annual card has a SAVE X% badge computed live from price values (~44% Plus / ~37% Pro).</li>
+                <li>Subscribe button reads "Subscribe — $X.YY" with a gradient matching the selected tier. Free-trial copy is explicit on each card.</li>
+                <li>Don't actually buy — sandbox/USA-only records.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 234 (Premium plans load)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Premium (paywall sheet).</strong></p>
+            <ul>
+                <li>All 4 plans resolve with prices: Plus $2.99/mo · $19.99/yr · Pro $5.99/mo · $44.99/yr, each with a 1-week free trial.</li>
+                <li>Before 234 the paywall would show empty because Swift was asking for stale product IDs.</li>
+                <li>Don't actually complete a purchase — these are sandbox/USA-only test records.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 233 (Anonymous Analytics sheet readable)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Pulse → Data &amp; Privacy → tap "Anonymous Analytics".</strong></p>
+            <ul>
+                <li>The opt-in sheet should render on a deep purple-tinted dark background with readable white text. Before 233 it was white-on-white in light mode (issue #56).</li>
+                <li>Easiest way to confirm: set your iPhone to LIGHT MODE before opening the sheet.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 232 (return to last tab on relaunch)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Pulse and Play now remember the last tab you were on across app launches.</strong></p>
+            <ul>
+                <li>Open the app, switch to Pulse → Artists, force-quit (swipe up from app switcher), relaunch. Should land on Pulse → Artists.</li>
+                <li>Same on Play: switch to Play → Mixtape, force-quit, relaunch. Should land on Play → Mixtape.</li>
+                <li>Cross-side: while on Play → Leaderboard, force-quit + relaunch. Should land on Play side AND Leaderboard.</li>
+                <li>Not yet persisted: nav-stack depth (drilling into Artist Detail → Setlists → setlist returns to Artists tab's root after quit).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 231 (eager bottom-bar collapse)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">On Pulse, scroll the Feed (or any tab with a list).</strong></p>
+            <ul>
+                <li>The 6-item bottom bar should collapse to the small leading pill + now-playing + side-switch layout on the very first scroll movement — not after 8pt of scroll like before.</li>
+                <li>On a light Feed day, this lets you reach the "Show older articles" button at the bottom of the list; before, it was trapped under the expanded bar.</li>
+                <li>Scroll back to the top and the full 6-item bar should re-expand. Tiny rubber-band wobble at the top should NOT spuriously re-expand.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 230 (Tracked section wired up)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open More → My Stuff. The "Tracked" section had an empty hint promising tap-to-track from Feed / Releases / Mixtape — but no tap actually wired into it before 230.</strong></p>
+            <ul>
+                <li><em>Feed</em>: tap an artist badge on any article card. The artist should appear in My Stuff → Tracked.</li>
+                <li><em>Releases</em>: tap a track inside an inline release track list. The album (not the song) gets tracked.</li>
+                <li><em>Mixtape</em>: tap the play (preview) button on any song. The song gets tracked.</li>
+                <li>Re-tapping the same item should NOT double-track.</li>
+                <li>The × on each Tracked row still untracks.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 229 (non-disruptive launch + album track long-press)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two small but visible behavior changes.</strong></p>
+            <ul>
+                <li><em>Launching does NOT stop other music</em>: start Spotify in the Spotify app, lock the phone, launch EQfluency. Spotify should keep playing. Browse Pulse / Play / Settings without ever playing in-app — Spotify should never be interrupted.</li>
+                <li><em>First in-app play</em>: after the previous test, tap any Top Songs row. First-play should work; may have a ~100–500ms initial buffer (one-shot per session).</li>
+                <li><em>Album track long-press</em>: Play → Games → Queue Music → Albums (Apple Music library only — Spotify testers without Apple Music will see this tab empty, expected). If you have any Apple Music library content, long-pressing a track in an album shows an <em>Add to Queue / Play Next / Play Now</em> context menu — no confirmation dialog needed.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 228 (Queue Music — Albums tab)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Games → pick any game → Queue Music → tap the new Albums tab.</strong></p>
+            <ul>
+                <li>Browse <em>your Apple Music library albums</em> in a 2-column grid — this tab reads from MusicKit, not Spotify. If you don't have Apple Music, the grid is empty (expected).</li>
+                <li>Tap an album to see its full track list. Tap a track for Play Now / Play Next / Add to Queue. Album header has Play Album / Add Album shortcuts.</li>
+                <li>If you're paired to an Apple TV, tracks route to the TV.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 224 (new setlist actions)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open any artist → Setlists → expand a setlist.</strong></p>
+            <ul>
+                <li>Three Spotify action buttons appear per setlist: <em>Play Now</em>, <em>Queue</em>, <em>Playlist</em>.</li>
+                <li><em>Play Now</em> → Spotify SDK resolves matched tracks and starts playback (Premium required for SDK control). If you're on Free, you should hit the "Premium required" sheet — not a silent failure.</li>
+                <li><em>Queue</em> → matched tracks append to your Spotify queue.</li>
+                <li><em>Playlist</em> → new Spotify playlist on your account. After it's created, the success modal also offers Play Now + Add to Queue for the fresh list.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 223 (tab bar redesign)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Scroll Feed, Artists, Releases, Shows, or any artist drill-down.</strong></p>
+            <ul>
+                <li>Scroll-top: full 6-item menu, with the full Now Playing pill above it when a Spotify track is playing.</li>
+                <li>Scroll down → menu collapses to two pills; mini player slides inline between them.</li>
+                <li>Scroll back to top → menu + full Now Playing pill return.</li>
+                <li>Long-press the player → "Clear Queue" appears. Tap → player disappears, queue empties.</li>
+                <li>Track title in the mini player should match what Spotify is actually playing (the SDK is the source of truth — if you skip in the Spotify app, the title here updates).</li>
+            </ul>
+        </div>
+
+        <h2>Connect Spotify</h2>
+        <ul>
+            <li>Install the Spotify app first if it isn't already.</li>
+            <li>Pulse → More → Settings → Music Services → Connect Spotify. OAuth opens; sign in.</li>
+            <li>If you have multiple Spotify accounts on the device, make sure the one with your library is the one signed into the Spotify app — the SDK plays for that account.</li>
+            <li>The picker opens immediately while your library loads.</li>
+        </ul>
+
+        <h2>Playback flows to verify</h2>
+        <ul>
+            <li>Tap any artist → Top Songs → tap a song. EQfluency should hand control to the Spotify app and start playing.</li>
+            <li>Mini player + full Now Playing reflect the current Spotify track. Skip-forward in EQfluency advances Spotify.</li>
+            <li>Tap an album in Artists → Albums. The "Play (Spotify)" button on a release card should launch playback into the Spotify app's player.</li>
+            <li>Save button on the Now Playing sheet → adds the track to your Spotify library (Liked Songs).</li>
+            <li>Now Playing scrubber is hidden for Spotify tracks (intentional — Spotify's SDK only ticks position on track change, so a moving scrubber would be misleading). Verify the bar still feels alive.</li>
+        </ul>
+
+        <div class="premium">
+            <strong style="color: var(--text-primary)">Spotify Premium required for some flows:</strong> playback control (play / pause / skip via the SDK) needs Premium. If you're on Free tier and tap play, you should see a friendly "Premium required" sheet — NOT a silent failure. Flag if you ever hit a dead button.
+        </div>
+
+        <h2>Per-artist drill-down</h2>
+        <ul>
+            <li><strong>Top Songs</strong> — playable (Premium required for SDK playback).</li>
+            <li><strong>Albums</strong> — merged grid with Apple Music albums if you have both connected. "Play (Spotify)" button on each release card.</li>
+            <li><strong>Releases</strong> — upcoming + recent.</li>
+            <li><strong>News / Shows / Setlists</strong> — service-agnostic, work the same as Apple Music users.</li>
+            <li><strong>Setlists</strong> — each expanded setlist now offers three Spotify actions: <em>Play Now</em> (resolves matched tracks and starts playback via Spotify SDK — Premium required), <em>Queue</em> (appends matched tracks to your Spotify queue), and <em>Playlist</em> (creates a Spotify playlist on your account; tap "Open in Spotify" to verify). After Playlist runs, the success modal also offers Play Now / Add to Queue for the fresh list.</li>
+        </ul>
+
+        <h2>Service-agnostic flows</h2>
+        <ul>
+            <li>Feed: artist news, no Spotify dependency.</li>
+            <li>Shows tab: location-aware concerts.</li>
+            <li>Apple TV pairing for games (when applicable — Apple Music side covers playback on the TV).</li>
+        </ul>
+
+        <h2>What's limited on Spotify (by Spotify's API)</h2>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Top tracks / top artists / recently-played:</strong> Spotify gates these endpoints behind Premium since February 2026. Free-tier Spotify users see a Premium-required gate; Premium users see the data.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Spotify Radio / stations:</strong> no public API. Working as intended.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Music videos:</strong> Spotify doesn't expose a video catalog via API. The Music Videos page on artists won't show Spotify items.
+        </div>
+
+        <h2>Send feedback</h2>
+        <ul>
+            <li>TestFlight → screenshot → "Send Beta Feedback" — easiest.</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20Spotify%20feedback">support@impostorsoftware.com</a>.</li>
+            <li>Especially helpful: if a Spotify action silently fails (no Premium sheet, no error), tell us which screen + which button. Those are the bugs we most want to catch this round.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>

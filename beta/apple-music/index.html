@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQfluency Beta — Apple Music testers</title>
+    <meta name="description" content="What to test in EQfluency build 246 if Apple Music is your primary music service.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --pulse-accent: #E040E0;
+            --play-accent: #28B4F0;
+            --service-accent: #FA243C;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(250, 36, 60, 0.15);
+            color: var(--service-accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.6rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        a { color: var(--brand-primary); }
+        .join {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pulse-accent), var(--play-accent));
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.7rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .build-card {
+            background: rgba(115, 51, 230, 0.10);
+            border: 1px solid rgba(115, 51, 230, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .build-card p:last-child { margin-bottom: 0; }
+        .limit {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--text-muted);
+            padding: 0.85rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/beta" class="back">&larr; Back to EQfluency Beta</a>
+
+        <h1>Apple Music testers</h1>
+        <span class="badge">First-class support</span>
+
+        <p>Apple Music is the service we build against first — every shipping feature works here. Build 224 is the final shape before App Store submission. Help us catch what regressed.</p>
+
+        <a class="join" href="https://testflight.apple.com/join/4kHnFT4U">Join the TestFlight →</a>
+
+        <h2>Verify build 246 (paywall cleanup + redeem-code button)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two small but visible changes on the Premium paywall.</strong></p>
+            <ul>
+                <li>Settings → Premium → tap the Pro pill. Benefits list should show "Everything in Plus +" with ONLY "Remote Multiplayer" as the Pro-specific row (the previous "Custom Themes" row was removed — feature not on roadmap).</li>
+                <li>New "Have a code? Redeem it here." button appears between Subscribe and Restore. Tap it → Apple's offer-code redemption sheet appears. (Codes are not generated yet — that path opens once Apple approves the IAPs alongside the app.)</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 244 (Musical Hangman registers in Play Stats + concert push cooldown)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two fixes — one client, one backend.</strong></p>
+            <ul>
+                <li><em>Hangman → Play Stats wiring</em>: Play → Games → Musical Hangman. Finish a round (win or lose). Open Play → Profile. The stats card should now show a Musical Hangman entry under "By Game" with the round counted as 1W or 1L; the Overall + Solo rails update too. Before 244 Hangman was missing from the game enum entirely and never reached the stats pipeline.</li>
+                <li><em>Game History</em>: PlayLeaderboard → toolbar clock icon. Hangman rounds appear with a <code>?</code> app-icon and "🏆 you win" / "No winner" subtitle. Tap a row → standings detail.</li>
+                <li><em>Concert push notifications (backend — no app change needed but verify if you have artists subscribed)</em>: rolling tour announcements no longer generate multiple pushes for the same artist within a 7-day window. Push title pivoted to "🎤 X is on tour · N dates". Tapping the push lands on the per-artist Shows page (location filter right there).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 243 (Play Stats split by Solo / Multiplayer with W/L/Win%)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Profile stats card was rebuilt. Storage was wiped on launch — the aggregate Leaderboard reads "No wins yet" intentionally on first launch of 243.</strong></p>
+            <ul>
+                <li>Play any game solo (1 player). Open Play → Profile. The stats card should show an Overall rail (W / L / %), a Solo rail with matching numbers, and a per-game card under "By Game" with no Solo/Multi sub-rows (only one mode has data).</li>
+                <li>Play a multi-player session (2+ devices paired). Profile should now also show a Multiplayer rail in the overall summary, and the per-game card for that game should expand with Solo + Multi sub-rows below its header.</li>
+                <li>Sanity-check every game (Bingo, Album Reveal, Mystery DJ, Music Video, TV Themes, Team Quiz, Mixtape Trivia) — finishing a session should add a per-game card with the right icon + label.</li>
+                <li>A "win" is being the session's top non-zero scorer. A "loss" is appearing in the scoreboard without winning (includes the 0-0 case where nobody scored).</li>
+                <li>Reset leaderboard from the Leaderboard toolbar → confirm. Profile stats card should snap back to "No sessions yet".</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 242 (Share text auto-appends #ArtistName #EQfluency)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Every share path now appends the artist hashtag + app hashtag to the bottom of the body so social platforms pick them up as searchable tags.</strong></p>
+            <ul>
+                <li>Pulse → tap any Feed article → tap Share → tap any social row chip (Twitter, Threads, Mastodon, Bluesky, Instagram). The composer should open with the headline + URL + "Shared via EQfluency", a blank line, then a final line reading <code>#ArtistName #EQfluency</code>. Artist hashtag preserves capitalization (Taylor Swift → <code>#TaylorSwift</code>, AC/DC → <code>#ACDC</code>, Twenty One Pilots → <code>#TwentyOnePilots</code>).</li>
+                <li>SMS / email / Copy paths on the same Article Share Sheet should include the same hashtag tail — so copy-pasting into any text field carries them.</li>
+                <li>Now Playing → Share song or album: tail should read <code>#ArtistName #EQfluency</code>.</li>
+                <li>Shows → tap a concert → Share: same tail with the artist's hashtag.</li>
+                <li>Playlist share + Game results final-score share: tail should be just <code>#EQfluency</code> (no per-artist context).</li>
+                <li>"Shared via EQfluency" attribution line still appears above the hashtag line (unchanged from 241).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 241 (Official Twitter/Instagram/YouTube/Threads/Vimeo/TikTok links per artist)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Drill into any well-known artist.</strong></p>
+            <ul>
+                <li>A new "Official accounts" section should appear above the existing hashtag rows, with direct links to the artist's verified Twitter (X), Instagram, YouTube, Threads, Vimeo, and TikTok pages. Sourced from Wikidata (cached server-side for 30 days).</li>
+                <li>Tap a row → opens the native app at the artist's page if installed, otherwise opens the web URL in Safari.</li>
+                <li>Existing hashtag rows for Instagram + TikTok are still there, now labeled "See what fans are saying" when the new Official accounts section is present.</li>
+                <li>Drill into an obscure / manually-added artist that isn't in Wikidata: only the hashtag rows should appear (header reads "Social", same as before).</li>
+                <li>Each tap fires a typed UsageTracker event (one per platform) so the dashboard can rank service popularity.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 240 (Hangman hint reliability + 15s sample cap)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two field-reported bugs from 239 + a spec change.</strong></p>
+            <ul>
+                <li><em>Empty first hint fix</em>: previously, an artist with no genre metadata would render the hint area blank if you tapped "Get a Hint" before the iTunes lookup finished. Now shows "Looking up hint…" while it resolves, then updates to a real song or album title.</li>
+                <li><em>Stuck "Loading…" sample fix</em>: iTunes Search default timeout was 60s, so a slow network parked the audio sample button on "Loading…" effectively forever. Switched to an explicit 8s timeout. The button now always lands at either "Playing 15s…" or "No Sample Found".</li>
+                <li><em>15-second sample cap</em>: audio preview now stops after 15 seconds (was full ~30s preview).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 239 (Hangman hints work without Apple Music)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Musical Hangman hints switched from MusicKit to the public iTunes Search API so they work for every tester regardless of which music service is connected.</strong></p>
+            <ul>
+                <li>Audio sample at 4 wrong now plays the full ~30s iTunes preview instead of capping at 10s. Stops at the natural clip end.</li>
+                <li>Apple Music tester check: no regression, hints behave the same as 238 (genre first, then title).</li>
+                <li>Spotify / YT-Music-only tester check: previously "Hear Sample" always ended at "No Sample Found" because the MusicKit fetch needed Apple Music auth. Now it should play.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 238 (Hangman hint: real titles, not letter counts)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Games → Musical Hangman.</strong></p>
+            <ul>
+                <li>The text hint (after 3 wrong) used to fall back to "X letters, Y words" when there was no genre. Replaced with an async Apple Music catalog lookup that surfaces one of the artist's top song or album titles — "One of their songs: <em>Title</em>".</li>
+                <li>Genre hint still comes first when available.</li>
+                <li>If both song and album lookups miss, hint reads "(no hint available for this artist)" — the button still works.</li>
+                <li>Hit Next Artist quickly mid-round and verify the new round's hint isn't polluted by a pending lookup from the previous artist.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 237 (gray out notification toggles when iOS push is off)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two verification paths — flip iOS Settings → Notifications → EQfluency to test both states.</strong></p>
+            <ul>
+                <li><em>Push DENIED at iOS level</em>: Pulse → Artists list. Per-row Shows / Releases / Alerts icons should be very dim and refuse taps; News icon stays normal. Bulk row at top: Shows / Releases / Alerts buttons same treatment.</li>
+                <li><em>Drill into an artist</em>: the "Notifications for X" section's Releases + Shows toggle rows look grayed out; News stays interactive. Footer text changes to explain why + offers an "Open iOS Settings" button.</li>
+                <li><em>Push ALLOWED</em>: no regression — toggles work normally, footer reads the original explainer.</li>
+                <li><em>Live refresh</em>: with EQfluency open, flip the iOS Settings toggle. Return to EQfluency. The gray-out state should update without an app relaunch (it refreshes on willEnterForeground).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 236 (Hangman: empty-state fix + opt-in hints)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Three Musical Hangman changes.</strong></p>
+            <ul>
+                <li><em>Bug fix</em>: Play → Games → Musical Hangman, with no Apple Music library, used to drop into a broken game (empty word, every tap counted as wrong, "Game Over — It was:"). Now you get a "No artists to guess" empty state with a Close button.</li>
+                <li><em>Get a Hint</em> button appears after 3 wrong guesses (was 2). Tap → genre or letter-count revealed. Opt-in, not auto.</li>
+                <li><em>Hear Sample</em> button appears after 4 wrong (2 lives left). Tap → 10-second clip of one of the artist's top songs plays via Apple Music preview. Button cycles: Hear Sample → Loading → Playing 10s → Sample Played.</li>
+                <li>Closing the game mid-sample stops audio cleanly. Starting a new round resets both hint states.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 235 (paywall tier toggle)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Premium — the paywall now leads with a tier picker.</strong></p>
+            <ul>
+                <li>Top: Plus / Pro pill toggle. Default Plus. Tapping Pro animates the background to brandSecondary and updates the benefits list.</li>
+                <li>Plus shows 4 benefits (No Ads · Unlimited Artists · Smart Sharing · Concert Alerts) + 2 plan cards ($2.99/mo and $19.99/yr).</li>
+                <li>Pro shows "Everything in Plus +" with Remote Multiplayer + Custom Themes called out, then the 4 Plus features, + 2 plan cards ($5.99/mo, $44.99/yr).</li>
+                <li>The Annual card has a SAVE X% badge computed from the live prices (44% Plus / 37% Pro at current prices).</li>
+                <li>Subscribe button reads "Subscribe — $X.YY" with a gradient matching the selected tier. Don't actually buy — sandbox/USA-only records.</li>
+                <li>Each plan card subtitle reads "After 1-week free trial, billed monthly / once per year".</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 234 (Premium plans load)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Premium (paywall sheet).</strong></p>
+            <ul>
+                <li>All 4 plans should resolve with prices: Plus $2.99/mo · $19.99/yr · Pro $5.99/mo · $44.99/yr, each offering a 1-week free trial.</li>
+                <li>Before 234, Swift was still requesting the pre-rebrand `socialsound_*` product IDs which don't exist in ASC under the LLC team, so the paywall would show empty / loading forever.</li>
+                <li>Don't actually complete a purchase — these are sandbox/USA-only test records.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 233 (Anonymous Analytics sheet readable)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Settings → Pulse → Data &amp; Privacy → tap "Anonymous Analytics".</strong></p>
+            <ul>
+                <li>The opt-in sheet should render on a deep purple-tinted dark background with readable white text. Before 233 the sheet body fell back to the system white surface while the foreground was forced light — the title, subtitle, privacy callouts, and "Not Now" toolbar button were all invisible (issue #56).</li>
+                <li>Easiest way to confirm: set your iPhone to LIGHT MODE before opening the sheet.</li>
+                <li>No regression: Settings → Premium (paywall sheet) was already fixed in earlier builds — it should look the same as before.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 232 (return to last tab on relaunch)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Pulse and Play now remember the last tab you were on across app launches.</strong></p>
+            <ul>
+                <li>Open the app, switch to Pulse → Artists, force-quit (swipe up from app switcher), relaunch. Should land on Pulse → Artists, not Pulse → Feed.</li>
+                <li>Same on Play: switch to Play → Mixtape, force-quit, relaunch. Should land on Play → Mixtape.</li>
+                <li>Cross-side: while on Play → Leaderboard, force-quit + relaunch. Should land on Play side AND Leaderboard (side was already persistent, this verifies both layers compose).</li>
+                <li>Background + return (swipe home, wait a few minutes, return) should also land on the last tab — this was mostly working before, but now bulletproof under memory pressure.</li>
+                <li>Not yet persisted: nav-stack depth. Drilling into Artist Detail → Setlists → an expanded setlist still returns you to the Artists tab's root after quit.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 231 (eager bottom-bar collapse)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">On Pulse, scroll the Feed (or any tab with a list).</strong></p>
+            <ul>
+                <li>The 6-item bottom bar should collapse to the small leading pill + now-playing + side-switch layout on the very first scroll movement — not after 8pt of scroll like before.</li>
+                <li>On a light Feed day (3–5 articles), this lets you reach the "Show older articles" button at the bottom of the list; before, it was trapped under the expanded bar.</li>
+                <li>Scroll back to the top and the full 6-item bar should re-expand. Tiny rubber-band wobble at the top should NOT spuriously re-expand.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 230 (Tracked section wired up)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open More → My Stuff. The "Tracked" section had an empty hint promising tap-to-track from Feed / Releases / Mixtape — but no tap actually wired into it before 230.</strong></p>
+            <ul>
+                <li><em>Feed</em>: tap an artist badge on any article card. The artist should appear in My Stuff → Tracked. (The action sheet still opens as before — tracking happens in the background.)</li>
+                <li><em>Releases</em>: tap a track inside an inline release track list. The album (not the individual song) gets tracked, with the artist as subtitle.</li>
+                <li><em>Mixtape</em>: tap the play (preview) button on any song. The song gets tracked.</li>
+                <li>Re-tapping the same item should NOT double-track — de-dupe is by (kind, title).</li>
+                <li>The × on each Tracked row still untracks.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 229 (album track long-press + non-disruptive launch)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Two small but visible behavior changes.</strong></p>
+            <ul>
+                <li><em>Album track long-press</em>: Play → Games → pick any game → Queue Music → Albums → tap an album. Long-press any track. A context menu should appear with <em>Add to Queue</em> / <em>Play Next</em> / <em>Play Now</em>. Tapping "Add to Queue" should drop the song straight into the queue with no confirmation dialog. (Tap-without-long-press still opens the existing 3-way picker.)</li>
+                <li><em>Launching does NOT stop other music</em>: start Apple Music in the Music app, lock the phone, launch EQfluency. Apple Music should keep playing. Browse Pulse / Play / Settings without ever playing in-app — Apple Music should never be interrupted.</li>
+                <li><em>First in-app play</em>: after the previous test, tap any Top Songs row or Queue Music song. First-play should work; may have a ~100–500ms initial buffer (one-shot — every subsequent play in the same session is normal).</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 228 (Queue Music — Albums tab)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Play → Games → pick any game → Queue Music → tap the new Albums tab.</strong></p>
+            <ul>
+                <li>Browse your Apple Music library albums in a 2-column grid.</li>
+                <li>Tap an album to see its full track list. Tap a track for the Play Now / Play Next / Add to Queue picker (same one the Songs tab uses).</li>
+                <li>Album header has quick <em>Play Album</em> and <em>Add Album</em> shortcuts.</li>
+                <li>If you're paired to an Apple TV, tracks route to the TV. If not, they play locally on the phone.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 224 (new setlist actions)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Open any artist → Setlists → expand a setlist.</strong></p>
+            <ul>
+                <li>Three action buttons appear per service section: <em>Play Now</em>, <em>Queue</em>, and <em>Playlist</em> (was just one "Create Playlist" button before).</li>
+                <li><em>Play Now</em> → matched tracks land in Now Playing and the first one starts. Verify the queue matches the setlist order.</li>
+                <li><em>Queue</em> → tracks append to your existing queue without interrupting what's currently playing. Verify by playing something else first, then tapping Queue.</li>
+                <li><em>Playlist</em> (the existing path) → saves to your Apple Music Library. New: the success modal also offers Play Now + Add to Queue for the just-created list, alongside the existing Share + Open in Apple Music buttons.</li>
+            </ul>
+        </div>
+
+        <h2>Verify build 223 (tab bar redesign)</h2>
+        <div class="build-card">
+            <p><strong style="color: var(--text-primary)">Scroll Feed, Artists, Releases, Shows, or any artist drill-down.</strong></p>
+            <ul>
+                <li>At scroll-top: full 6-item menu visible. If music is playing, the full Now Playing pill (artwork, title, skip-back, play/pause, skip-forward, share, AppleTV picker) floats above it.</li>
+                <li>Scroll down → menu collapses to two pills with the mini player sliding inline between them. Mini player stays visible while you read.</li>
+                <li>Scroll back to top → full menu and full Now Playing pill come back.</li>
+                <li>Tap the leading pill while collapsed → menu expands in place without scrolling.</li>
+                <li>Long-press the player (mini OR full) → "Clear Queue" appears. Tap it → the player disappears and queued songs are gone.</li>
+            </ul>
+        </div>
+
+        <h2>Connect Apple Music</h2>
+        <ul>
+            <li>Pulse → More → Settings → Music Services → Connect Apple Music. Grant the permission prompt.</li>
+            <li>The picker opens immediately while your library loads (no silent spinner — verify).</li>
+            <li>After connecting, check that all your artists show up in the Artists tab.</li>
+        </ul>
+
+        <h2>Playback flows to verify</h2>
+        <ul>
+            <li>Tap any artist → Top Songs → tap a song → it plays in-app via Apple Music.</li>
+            <li>Tap an album → opens track listing → tap a track to play; long-press a track for Play Next / Add to Queue.</li>
+            <li>Now Playing sheet (tap the pill): scrubber moves, lock screen + Control Center mirror the state, lyrics show if available (LRCLIB).</li>
+            <li>Heart icon on a Top Songs row → saves to your Apple Music Library. Save button on Now Playing sheet → same.</li>
+            <li>Sleep timer (moon icon on Now Playing sheet) counts down and pauses playback when it hits zero.</li>
+            <li>Skip-forward / skip-backward / play-pause work from the bar AND from lock screen / Control Center.</li>
+        </ul>
+
+        <h2>Per-artist drill-down (should all work)</h2>
+        <ul>
+            <li><strong>Top Songs</strong> — playable, with the heart for save.</li>
+            <li><strong>Albums</strong> — grid view; tap → track listing.</li>
+            <li><strong>Music Videos</strong> — full-screen video player on tap.</li>
+            <li><strong>Releases</strong> — upcoming + recent, with editorial notes when available.</li>
+            <li><strong>Shows</strong> — concerts near you (Within 25 / 50 / 100 mi). Tap "Buy Tickets" → Ticketmaster.</li>
+            <li><strong>Setlists</strong> — past show setlists from setlist.fm. Each expanded setlist now offers three actions: <em>Play Now</em> (drops matched tracks into Now Playing), <em>Queue</em> (appends to your queue), and <em>Playlist</em> (creates a saved Apple Music playlist). After Playlist runs, the success modal also offers Play Now / Add to Queue for the fresh list.</li>
+            <li><strong>News</strong> — clustered articles. Tap to open in-app reader.</li>
+            <li><strong>Similar Artists</strong> — tappable, drills into each.</li>
+        </ul>
+
+        <h2>Service-agnostic flows</h2>
+        <ul>
+            <li>Feed: artist news, pull-to-refresh, filter by artist / source / read-status.</li>
+            <li>Releases tab: same as artist-level Releases but across all your artists.</li>
+            <li>Shows tab: location-aware concert search.</li>
+            <li>Share extension: from the Apple Music share sheet → EQfluency → cross-platform links resolve in seconds.</li>
+            <li>Apple TV pairing: pair an Apple TV to host games or queue songs onto the TV's speakers.</li>
+        </ul>
+
+        <h2>What we already know is broken / limited</h2>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Apple Music Radio / stations:</strong> no programmatic API, so we don't expose a "create station from track" button. Working as intended.
+        </div>
+        <div class="limit">
+            <strong style="color: var(--text-primary)">Premium IAP records:</strong> the Premium toggle in Settings → Premium goes through the IAP flow; subscription records are still being finalized in App Store Connect. If the purchase loops, that's the known gap — not your problem.
+        </div>
+
+        <h2>Send feedback</h2>
+        <ul>
+            <li>Take a screenshot in TestFlight → "Send Beta Feedback" — easiest path, attaches your device + iOS version automatically.</li>
+            <li>Or email <a href="mailto:support@impostorsoftware.com?subject=EQfluency%20Apple%20Music%20feedback">support@impostorsoftware.com</a> directly.</li>
+            <li>For UI bugs, a 5-second screen recording (Control Center → record icon) saves a lot of back-and-forth.</li>
+        </ul>
+
+        <footer>
+            <p>EQfluency · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>

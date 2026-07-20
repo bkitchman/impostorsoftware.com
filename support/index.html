@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support — SocialSound · Impostor Software LLC</title>
+    <meta name="description" content="Get help with SocialSound. Service-by-service feature compatibility, FAQs, and contact info.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --brand-secondary: #28B4F0;
+            --brand-tertiary: #E040E0;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+            --apple: #FA243C;
+            --spotify: #1DB954;
+            --youtube: #FF0000;
+            --check-green: #5BD16A;
+            --partial-yellow: #F0C347;
+            --x-red: #E25A5A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.65;
+            padding: 2rem 1.5rem;
+        }
+        .container { max-width: 820px; margin: 0 auto; }
+        a { color: var(--brand-primary); }
+        h1 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.4rem;
+        }
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.005em;
+        }
+        h3 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+        p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+        ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+        li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+        .updated { font-size: 0.85rem; opacity: 0.5; margin-bottom: 2rem; }
+        .back {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .contact-card {
+            background: linear-gradient(135deg, rgba(115, 51, 230, 0.15), rgba(40, 180, 240, 0.08));
+            border: 1px solid rgba(115, 51, 230, 0.3);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .contact-card a { font-weight: 600; font-size: 1.05rem; }
+
+        /* ── Compatibility matrix ─────────────────────────────── */
+        .matrix {
+            margin: 1rem 0 2rem;
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .matrix table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+        .matrix th, .matrix td {
+            padding: 0.7rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--panel-border);
+            vertical-align: middle;
+        }
+        .matrix tr:last-child td { border-bottom: none; }
+        .matrix th {
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .matrix th.service { text-align: center; }
+        .matrix th.service.apple { color: var(--apple); }
+        .matrix th.service.spotify { color: var(--spotify); }
+        .matrix th.service.youtube { color: var(--youtube); }
+        .matrix .feature {
+            color: var(--text-primary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .matrix .feature small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 400;
+            margin-top: 1px;
+        }
+        .matrix .cell {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .matrix .cell .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+        .matrix .yes  .badge { background: rgba(91, 209, 106, 0.18);  color: var(--check-green); }
+        .matrix .mid  .badge { background: rgba(240, 195, 71, 0.18);  color: var(--partial-yellow); }
+        .matrix .no   .badge { background: rgba(226, 90, 90, 0.18);   color: var(--x-red); }
+        .matrix .footnote {
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            display: block;
+            margin-top: 2px;
+        }
+        .matrix-section-row td {
+            background: rgba(255, 255, 255, 0.025);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--brand-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.55rem 0.9rem;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.75rem 0 0;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+        .legend .dot {
+            width: 14px; height: 14px; border-radius: 50%;
+            display: inline-block;
+        }
+        .legend .dot.yes  { background: rgba(91, 209, 106, 0.4);  }
+        .legend .dot.mid  { background: rgba(240, 195, 71, 0.4);  }
+        .legend .dot.no   { background: rgba(226, 90, 90, 0.4);   }
+
+        /* ── FAQ ─────────────────────────────────────────────── */
+        details.faq {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            padding: 0;
+            overflow: hidden;
+            transition: background 0.15s ease;
+        }
+        details.faq[open] {
+            background: rgba(115, 51, 230, 0.08);
+            border-color: rgba(115, 51, 230, 0.25);
+        }
+        details.faq summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 0.85rem 1.1rem;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            position: relative;
+            padding-right: 2.5rem;
+        }
+        details.faq summary::-webkit-details-marker { display: none; }
+        details.faq summary::after {
+            content: "+";
+            position: absolute;
+            right: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--brand-primary);
+            transition: transform 0.2s ease;
+        }
+        details.faq[open] summary::after { content: "−"; }
+        details.faq .answer {
+            padding: 0 1.1rem 0.9rem;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+        details.faq .answer p { margin-bottom: 0.6rem; }
+        details.faq .answer p:last-child { margin-bottom: 0; }
+
+        /* ── Service-tag chips ─────────────────────────────── */
+        .chip {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-right: 0.35rem;
+            vertical-align: middle;
+        }
+        .chip.apple   { background: rgba(250, 36, 60, 0.15);  color: var(--apple); }
+        .chip.spotify { background: rgba(29, 185, 84, 0.15);  color: var(--spotify); }
+        .chip.youtube { background: rgba(255, 0, 0, 0.13);    color: var(--youtube); }
+        .chip.all     { background: rgba(255, 255, 255, 0.10); color: var(--text-secondary); }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--panel-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">&larr; Back to Impostor Software</a>
+        <h1>SocialSound Support</h1>
+        <p class="updated">Last updated: May 18, 2026</p>
+
+        <p>Need help, found a bug, or have a feature idea? Use this page to figure out which features work with your music service, then check the FAQ. Anything not answered here — email us directly.</p>
+
+        <div class="contact-card">
+            <p><strong style="color: var(--text-primary);">Email us:</strong></p>
+            <p><a href="mailto:contact@impostorsoftware.com?subject=SocialSound%20Support">contact@impostorsoftware.com</a></p>
+            <p style="font-size: 0.85rem; opacity: 0.7;">Most replies within 1 business day. Include your iOS / iPadOS / tvOS / macOS version and a description of the issue. Screenshots help.</p>
+        </div>
+
+        <h2>What works with my music service?</h2>
+        <p>SocialSound is designed around Apple Music — the deepest integration is there. Spotify and YouTube Music are first-class for the Pulse side (news, releases, shows, share extension) but the Play side (party games) is mostly Apple-Music-driven on the hosting device.</p>
+
+        <div class="matrix">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th class="service apple">Apple Music</th>
+                        <th class="service spotify">Spotify</th>
+                        <th class="service youtube">YouTube Music</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="matrix-section-row"><td colspan="4">Pulse — news, releases, shows</td></tr>
+                    <tr>
+                        <td class="feature">Artist news feed<small>algorithmically clustered articles</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Library import<small>your followed artists</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell mid"><span class="badge" title="Partial">~</span><span class="footnote">manual add</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Upcoming releases<small>album drops + reminders</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Concert dates near you<small>Ticketmaster integration</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Setlists<small>past + current tour setlists</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">"Create playlist" from setlist<small>directly in your service</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell mid"><span class="badge" title="Partial">~</span><span class="footnote">25 track cap</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">In-app playback<small>tap-to-play artist tracks</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell mid"><span class="badge" title="Partial">~</span><span class="footnote">Premium required</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes (video)">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Share Extension<small>convert song links across services</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+
+                    <tr class="matrix-section-row"><td colspan="4">Play — party games</td></tr>
+                    <tr>
+                        <td class="feature">Join a game (any device)<small>guess from someone else's host</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Host games on iPhone<small>your phone plays the music</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Music Bingo, Album Reveal,<br>Mystery DJ, Mixtape Trivia<small>library-driven games</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Music Video Guessing<small>YouTube videos</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Name That TV Theme,<br>Team Quiz<small>trivia / curated catalog</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Queue Music<small>pick songs for the room</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                        <td class="cell no"><span class="badge" title="No">✕</span></td>
+                    </tr>
+
+                    <tr class="matrix-section-row"><td colspan="4">Premium</td></tr>
+                    <tr>
+                        <td class="feature">Plus tier features<small>no ads, unlimited artists, smart sharing, concert alerts</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td class="feature">Pro tier — remote multiplayer<small>up to 4 friends from anywhere</small></td>
+                        <td class="cell yes"><span class="badge" title="Yes">✓</span></td>
+                        <td class="cell mid"><span class="badge" title="Partial">~</span><span class="footnote">join only</span></td>
+                        <td class="cell mid"><span class="badge" title="Partial">~</span><span class="footnote">join only</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <span><span class="dot yes"></span> Full support</span>
+            <span><span class="dot mid"></span> Partial / limited</span>
+            <span><span class="dot no"></span> Not available</span>
+        </div>
+
+        <h2>Frequently asked questions</h2>
+
+        <h3>Choosing a music service</h3>
+
+        <details class="faq">
+            <summary>Do I need Apple Music to use SocialSound?</summary>
+            <div class="answer">
+                <p>No — Apple Music is one of three supported services. SocialSound works with <span class="chip apple">Apple Music</span> <span class="chip spotify">Spotify</span> <span class="chip youtube">YouTube Music</span> for the Pulse side (news, releases, concerts, share extension).</p>
+                <p>That said, Apple Music has the deepest integration. If you want to host party games on your iPhone, Apple Music is currently required because the iPhone plays the music to the room and the broadcast uses Apple's MusicKit framework.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Can I use SocialSound without any music service connected?</summary>
+            <div class="answer">
+                <p>You can install the app and browse, but most flows go empty until you connect at least one service: artist news has nothing to feed, releases has nothing to track, games can't pick artists. Connect any one of the three to unlock the experience.</p>
+                <p>You don't need a paid subscription to the service — just an account linked through the service's sign-in. Some flows (Spotify in-app playback, for example) <em>do</em> require a paid tier on the service itself.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>I have Apple Music but it's not free — does Premium include it?</summary>
+            <div class="answer">
+                <p>No. SocialSound Premium ($2.99/mo and up) is separate from your Apple Music subscription. Premium removes ads inside SocialSound, raises the followed-artist cap, and adds concert push alerts. It doesn't include or replace Apple Music itself — you keep paying Apple for that the same way you always have.</p>
+            </div>
+        </details>
+
+        <h3>Apple Music users</h3>
+
+        <details class="faq">
+            <summary>Why is Apple Music the "first-class" service?</summary>
+            <div class="answer">
+                <p>Three reasons: <strong>library access</strong> (MusicKit gives SocialSound direct read access to your library, so games can pick from artists you actually like), <strong>playback</strong> (Apple's <code>ApplicationMusicPlayer</code> framework can drive audio in-app and across paired devices, which is how iPhone-as-host works), and <strong>catalog</strong> (search + previews for hint sounds, album artwork, top tracks).</p>
+                <p>Spotify's iOS SDK can play music but can't broadcast to other devices the way MusicKit can; YouTube Music's API exposes search and OAuth but doesn't expose a full library to read from.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Does Apple Music's Family Sharing plan work?</summary>
+            <div class="answer">
+                <p>Yes. Anyone with Apple Music access (Individual, Family, Student, or via Apple One) can connect SocialSound. Each family member's connection reads <em>their own</em> library, not the family organizer's.</p>
+            </div>
+        </details>
+
+        <h3>Spotify users</h3>
+
+        <details class="faq">
+            <summary>Why do some Spotify features need Premium?</summary>
+            <div class="answer">
+                <p>It's Spotify's API rule, not ours. Spotify's iOS SDK requires the listener to be on Spotify Premium for SDK-controlled playback. Free-tier accounts can sign in and see the UI, but tapping "Play Now" on a setlist or release falls back to a "Spotify Premium required" sheet instead of starting playback.</p>
+                <p>You can still browse setlists, get concert alerts, read artist news, and use the share extension on Spotify Free — only the in-app playback path is gated.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Can I host party games with just Spotify?</summary>
+            <div class="answer">
+                <p>Not on iPhone-as-host today. The host-side audio fan-out uses Apple's MusicKit, which Spotify's SDK can't substitute for. You <em>can</em> join games hosted by someone else on any service — your phone just shows the game UI, the host's device plays the music.</p>
+                <p>The Music Video Guessing game is the exception — it uses YouTube videos for playback, which works regardless of which service you're connected to.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Why does the SocialSound Spotify integration need to be re-authorized sometimes?</summary>
+            <div class="answer">
+                <p>Spotify's OAuth tokens expire on a regular cycle (and sometimes after a Spotify password change or sign-out elsewhere). SocialSound refreshes silently most of the time, but if the refresh fails you'll see a "Reconnect Spotify" prompt the next time you open a Spotify-dependent screen. Tap it and you're back in 5 seconds.</p>
+            </div>
+        </details>
+
+        <h3>YouTube Music users</h3>
+
+        <details class="faq">
+            <summary>Why is "Library import" only partial on YouTube Music?</summary>
+            <div class="answer">
+                <p>YouTube Music's public API doesn't expose your full saved library, so we can't auto-import all the artists you follow there. Instead, SocialSound lets you manually add artists by name (or pull them from your YouTube subscriptions where available), and from there everything else — news, releases, shows, setlists — works the same as the other services.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Why is the setlist-to-playlist feature capped at 25 tracks on YouTube Music?</summary>
+            <div class="answer">
+                <p>The YouTube Data API has a quota of 10,000 units per day and each playlist-insert call costs ~50 units. Capping setlist conversions at 25 tracks keeps any single tester within the free quota and avoids "quota exceeded" errors mid-flow. Most setlists are under 25 songs anyway.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Can I host games with YouTube Music?</summary>
+            <div class="answer">
+                <p>Not iPhone-as-host for the library-driven games (Music Bingo, Album Reveal, Mystery DJ, Mixtape Trivia). But the Music Video Guessing game works fully with YouTube Music as the host — that game uses YouTube video playback for everyone.</p>
+            </div>
+        </details>
+
+        <h2>Other common questions</h2>
+
+        <details class="faq">
+            <summary>SocialSound used to be one app — why is it two now?</summary>
+            <div class="answer">
+                <p>The original EQfluency build shipped Pulse (artist news, releases, shows) and Play (party music games) as one app with a "pick a side" switch. We split them into two App Store listings — <strong>SocialSound Pulse</strong> and <strong>SocialSound Play</strong> — so each app is smaller, faster, and easier to discover for the use case that brought you here. They share the SocialSound brand and the SocialSound Premium subscription unlocks both at once. Your Apple Music library is unaffected (it's never stored on our servers).</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>My Spotify or YouTube Music sign-in isn't working.</summary>
+            <div class="answer">
+                <p>OAuth requires a network connection on the first sign-in. If it 404s, the linked music service may need its iOS bundle ID updated on our side — email us so we can flag it.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>I'm not getting concert push notifications.</summary>
+            <div class="answer">
+                <p>Check that Settings → SocialSound → Notifications is on at the iOS level, AND that Settings → Concerts inside SocialSound has at least one subscribed artist. Concert pushes fire from a server-side scheduler — there's a 2–3 minute delay between an event posting and your push.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>How do I cancel my Premium subscription?</summary>
+            <div class="answer">
+                <p>Subscriptions are managed by Apple. Open iOS Settings → Apple ID → Subscriptions → SocialSound → Cancel. Your Premium features stay active until the end of the current billing period.</p>
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>Is the app safe for kids?</summary>
+            <div class="answer">
+                <p>SocialSound is rated 17+ because it plays music from your library, which can include explicit content from third-party music services. The app itself contains no user-generated content moderation, no in-app messaging, no adult content, and no purchases beyond the Premium tiers.</p>
+            </div>
+        </details>
+
+        <h2>Privacy &amp; Terms</h2>
+        <p>See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Use</a> for full data and usage policies.</p>
+
+        <footer>
+            <p>SocialSound · a product of <a href="/">Impostor Software LLC</a>. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "ZHU89DNYLW.com.impostorsoftware.ios.eqfluency",
+          "ZHU89DNYLW.com.impostorsoftware.ios.eqfluency.dev",
+          "DA6ZFK4ZTM.net.kitchman.socialsound",
+          "DA6ZFK4ZTM.net.kitchman.socialsound.dev"
+        ],
+        "components": [
+          {
+            "/": "/p/*",
+            "comment": "Shared playlist universal links — opens SharedPlaylistPreviewView when EQfluency (or legacy SocialSound) is installed."
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": []
+  }
+}

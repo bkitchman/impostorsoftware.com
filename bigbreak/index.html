@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Break — Music-Career RPG · Impostor Software LLC</title>
+    <meta name="description" content="Big Break is a music-career RPG. Play match puzzles to earn money, buy instruments, build a band, and rise from coffee-shop gigs to your big break.">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta property="og:title" content="Big Break — Music-Career RPG">
+    <meta property="og:description" content="Play match puzzles, buy instruments, build a band, and rise from coffee-shop gigs to your big break.">
+    <meta property="og:image" content="https://impostorsoftware.com/bigbreak/icon.png">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand-primary: #7333E6;
+            --gold: #F0C347;
+            --magenta: #E040E0;
+            --bg-dark: #1A0A26;
+            --bg-mid: #251038;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.72);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background:
+                radial-gradient(1200px 600px at 50% -10%, rgba(115,51,230,0.35), transparent 60%),
+                var(--bg-dark);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 2.5rem 1.5rem 4rem;
+            min-height: 100vh;
+        }
+        .container { max-width: 760px; margin: 0 auto; text-align: center; }
+        a { color: var(--brand-primary); }
+        .icon {
+            width: 132px; height: 132px; border-radius: 29px;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            color: var(--text-primary); font-size: 2.6rem; letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+        .tagline { font-size: 1.2rem; color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+        .lede { font-size: 1.05rem; max-width: 560px; margin: 0 auto 1.75rem; }
+        .badge {
+            display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em;
+            color: var(--text-primary); background: rgba(224,64,224,0.18);
+            border: 1px solid rgba(224,64,224,0.4); border-radius: 999px;
+            padding: 0.4rem 0.9rem; margin-bottom: 2.5rem;
+        }
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem; text-align: left; margin: 1rem 0 2.75rem;
+        }
+        .feature {
+            background: var(--bg-mid); border: 1px solid var(--panel-border);
+            border-radius: 14px; padding: 1.1rem 1.2rem;
+        }
+        .feature h3 { color: var(--text-primary); font-size: 1.02rem; margin-bottom: 0.3rem; }
+        .feature p { font-size: 0.9rem; margin: 0; }
+        .links { margin-top: 2rem; font-size: 0.95rem; }
+        .links a { margin: 0 0.6rem; }
+        footer { margin-top: 3rem; color: var(--text-muted); font-size: 0.85rem; }
+        footer a { color: var(--text-muted); }
+
+        .crew-row { display: flex; justify-content: center; align-items: flex-end;
+                    gap: 16px; margin: 22px 0 6px; }
+        .crew-row img { height: 88px; image-rendering: pixelated;
+                        animation: crew-bob 1.6s ease-in-out infinite;
+                        filter: drop-shadow(0 10px 14px rgba(0,0,0,0.45)); }
+        .crew-row img:nth-child(2) { animation-delay: 0.2s; }
+        .crew-row img:nth-child(3) { animation-delay: 0.4s; }
+        .crew-row img:nth-child(4) { animation-delay: 0.6s; }
+        @keyframes crew-bob { 0%,100% { transform: translateY(0); }
+                              50% { transform: translateY(-5px); } }
+        @media (prefers-reduced-motion: reduce) { .crew-row img { animation: none; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img class="icon" src="/bigbreak/icon.png" alt="Big Break app icon">
+        <h1>Big Break</h1>
+        <p class="tagline">From coffee-shop gigs to your big break.</p>
+        <div class="crew-row" aria-hidden="true">
+            <img src="/characters/pulse.png" alt="">
+            <img src="/characters/nova.png" alt="">
+            <img src="/characters/echo.png" alt="">
+            <img src="/characters/gigi.png" alt="">
+        </div>
+        <p class="lede">A music-career RPG where you play match puzzles to earn money, buy instruments, practice songs, and build a band on your climb from open-mic nights to stardom — as a rocker, a singer, or an EDM DJ.</p>
+        <div class="badge">🎸 Now in TestFlight beta — coming soon to the App Store</div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>🎯 Match to make it</h3>
+                <p>Addictive match-3 puzzles fund your career. Line up 5+ tiles to forge powerful instrument power-ups and chain combos.</p>
+            </div>
+            <div class="feature">
+                <h3>🎶 Your real artists</h3>
+                <p>Connect Apple Music and build your band around the artists you actually listen to (optional — and read on-device only).</p>
+            </div>
+            <div class="feature">
+                <h3>🥁 Build a band</h3>
+                <p>Buy gear, practice songs, audition bandmates, and book bigger gigs as your reputation and fanbase grow.</p>
+            </div>
+            <div class="feature">
+                <h3>⭐ Free to play</h3>
+                <p>Free with ads, with optional energy packs and an ad-free upgrade. Enjoy the whole game without spending a thing.</p>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="/bigbreak/support/">Support</a>
+            <a href="/bigbreak/privacy/">Privacy</a>
+            <a href="/bigbreak/terms/">Terms</a>
+        </div>
+
+        <footer>
+            <p><a href="/">&larr; Impostor Software LLC</a> · Cooper City, Florida</p>
+        </footer>
+    </div>
+</body>
+</html>
